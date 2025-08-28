@@ -1,0 +1,154 @@
+/* CSS: این کدها را به فایل استایل پروژه اضافه کنید */
+/* Reset Styles برای مگا منو */
+.megamenu-wrapper * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: inherit;
+  }
+  
+  /* ساختار اصلی */
+  .has-megamenu {
+    position: relative;
+    list-style: none;
+  }
+  
+  .has-megamenu > a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 15px;
+    color: #333;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+  
+  .dropdown-icon {
+    font-size: 12px;
+    transition: transform 0.3s;
+  }
+  
+  /* مگا منو */
+  .megamenu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 750px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: all 0.3s ease;
+    z-index: 1000;
+  }
+  
+  .has-megamenu:hover .megamenu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  
+  .has-megamenu:hover .dropdown-icon {
+    transform: rotate(180deg);
+  }
+  
+  /* محتوای مگا منو */
+  .megamenu-content {
+    display: flex;
+    padding: 20px;
+  }
+  
+  .megamenu-column {
+    flex: 1;
+    padding: 0 15px;
+  }
+  
+  .megamenu-column h3 {
+    color: #4e54c8;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .megamenu-column ul {
+    list-style: none;
+  }
+  
+  .megamenu-column li {
+    margin-bottom: 8px;
+  }
+  
+  .megamenu-column a {
+    display: block;
+    padding: 8px 0;
+    color: #555;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    position: relative;
+  }
+  
+  /* استایل هایلایت زرد */
+  .megamenu-column a:hover {
+    color: #333 !important;
+  }
+  
+  .megamenu-column a:hover::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 100%;
+    width: 100%;
+    background-color: #f1c40f;
+    z-index: -1;
+    border-radius: 4px;
+    opacity: 0.3;
+  }
+  
+  /* بخش تبلیغاتی */
+  .megamenu-promo {
+    flex: 0 0 250px;
+    border-right: 1px solid #eee;
+    padding-right: 20px;
+  }
+  
+  .promo-banner {
+    background: linear-gradient(135deg, #4e54c8, #8f94fb);
+    color: white;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+  }
+  
+  .promo-banner span {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 5px;
+  }
+  
+  .promo-banner strong {
+    font-size: 28px;
+    display: block;
+    margin: 10px 0;
+  }
+  
+  .promo-btn {
+    background: white;
+    color: #4e54c8;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+  }
+  
+  .promo-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  }

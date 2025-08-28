@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فروشگاه کتاب لوح برتر</title>
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="./css/main.css">
+    <link rel="stylesheet" href="./css/Animate.css">
+    <link rel="stylesheet" href="./css/flexboxgrid.css">
+    <link rel="stylesheet" href="./css/owl.theme.default.min.css">
+    <link rel="stylesheet" href="./css/owl.carousel.min.css">
+    <link rel="stylesheet" href="./css/mega-menu.css">
+    <link rel="stylesheet" href="./css/serch.box.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.11.2/css/all.css"/>
+    <link rel="stylesheet" href="./css/Shopping Cart.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="nav-right">
+        <a href="#"><i class="far fa-user"></i></a>
+        <a href="#" id="cart-link">
+            <i class="fas fa-shopping-cart"><span id="cart-count">0</span></i>
+        </a>
+        <a href="#" id="favorites-link">
+            <i class="fas fa-heart"><span id="favorites-count">0</span></i>
+        </a>
+         <a href="#"><i class="fas fa-search"></i></a>
+        <a href="#"><i class="fas fa-home"></i></a>
+        <div class="desktop-only">
+        <div class="megamenu-wrapper">
+          <ul>
+            <li class="has-megamenu">
+              <a href="#">
+                <i class="fas fa-th-list"></i> دسته‌بندی‌ها
+                <i class="fas fa-chevron-down dropdown-icon"></i>
+              </a>
+              <div class="megamenu">
+                <div class="megamenu-content">
+                  <!-- ستون 1 -->
+                  <div class="megamenu-column">
+                    <h3>
+                      <i class="fas fa-laptop"></i>
+                      کتاب های الکترونیک
+                    </h3>
+                    <ul>
+                      <li><a href="#">کتاب رومانتیک</a></li>
+                      <li><a href="#">فرهنگ خارجی</a></li>
+                      <li><a href="#">کتاب های ایرانی</a></li>
+                    </ul>
+                  </div>
+                  
+                  <!-- ستون 2 -->
+                  <div class="megamenu-column">
+                    <h3>
+                      <i class="fas fa-book"></i>
+                      آموزش‌ها
+                    </h3>
+                    <ul>
+                      <li><a href="#">درسی</a></li>
+                      <li><a href="#">غیر درسی</a></li>
+                      <li><a href="#">دانشگاهی</a></li>
+                    </ul>
+                  </div>
+                  <div class="megamenu-column">
+                    <h3>
+                      کتاب
+                    </h3>
+                    <ul>
+                    <li><a href="#">کتاب </a></li>
+                    <li><a href="#">کتاب </a></li>
+                    <li><a href="#">کتاب </a></li>
+                  </ul>
+                  </div>
+                  <!-- بنر تبلیغاتی -->
+                  <div class="megamenu-promo">
+                    <div class="promo-banner">
+                      <span>تخفیف ویژه</span>
+                      <strong>50%</strong>
+                      <button class="promo-btn">مشاهده محصولات</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+      </div>
+      
+      <div class="nav-left">
+        <div class="register-login-btn">
+          <i class="fas fa-user"></i>
+          <a href="./login.html">عضویت</a>
+        </div>
+      </div>
+    </nav>
+    
+    <div class="banner-container">
+      <!-- دایره‌های شناور برای افکت -->
+      <div class="floating-circles">
+        <div class="circle" style="width: 100px; height: 100px; top: 20%; left: 10%; animation-delay: 0s;"></div>
+        <div class="circle" style="width: 150px; height: 150px; top: 60%; left: 30%; animation-delay: 2s;"></div>
+        <div class="circle" style="width: 80px; height: 80px; top: 40%; left: 70%; animation-delay: 4s;"></div>
+        <div class="circle" style="width: 120px; height: 120px; top: 80%; left: 50%; animation-delay: 6s;"></div>
+      </div>
+      
+      <!-- تصویر بنر -->
+      <img src="./images/1.png" alt="بهترین کتاب ها" class="banner-image">
+      
+      <!-- محتوای روی بنر -->
+      <div class="banner-overlay">
+        <h1 class="banner-title">به لوح برتر خوش آمدید</h1>
+        <p class="banner-subtitle">بهترین کتاب ها در یک جا</p>
+        <button class="banner-button">همین حالا شروع کنید به مطالعه</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- صفحه اصلی محصولات -->
+    <div id="products-page">
+      <h2 class="abas">بهترین محصولات</h2>
+      <div class="product-bar" id="productBar">
+        <!-- محصولات اولیه -->
+        <div class="col-lg-3 col-md-4 col-sm-6 col-xs-12">
+          <div class="shopping-card">
+            <div class="img-sec">
+              <img src="./images/sh.png" alt="محصول 1">
+              <span class="hot-offer">پیشنهاد ویژه</span>
+            </div>
+            <div class="title">
+              <div class="stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+              </div>
+              <p>کتاب برنامه نویسی پیشرفته</p>
+            </div>
+            <div class="buttons">
+              <span class="price">800 هزار <br>تومان</span>
+              <div class="action-buttons">
+                <a href="#" class="wishlist-btn" data-id="1"><i class="fas fa-heart"></i></a>
+                <a href="#" class="cart-btn" data-id="1"><i class="fas fa-shopping-cart"></i><span>خرید</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- سایر محصولات مشابه... -->
+        <div class="col-lg-3 col-md-4 col-sm-6 col-xs-12">
+          <div class="shopping-card">
+            <div class="img-sec">
+              <img src="./images/sh1.png" alt="محصول 2">
+              <span class="hot-offer">پیشنهاد ویژه</span>
+            </div>
+            <div class="title">
+              <div class="stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+              </div>
+              <p>رمان عاشقانه مدرن</p>
+            </div>
+            <div class="buttons">
+              <span class="price">650 هزار<br> تومان</span>
+              <div class="action-buttons">
+                <a href="#" class="wishlist-btn" data-id="2"><i class="fas fa-heart"></i></a>
+                <a href="#" class="cart-btn" data-id="2"><i class="fas fa-shopping-cart"></i><span>خرید</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 col-xs-12">
+          <div class="shopping-card">
+            <div class="img-sec">
+              <img src="./images/sh2.png" alt="محصول 3">
+              <span class="hot-offer">پیشنهاد ویژه</span>
+            </div>
+            <div class="title">
+              <div class="stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+              </div>
+              <p>آموزش زبان انگلیسی</p>
+            </div>
+            <div class="buttons">
+              <span class="price">450 هزار<br> تومان</span>
+              <div class="action-buttons">
+                <a href="#" class="wishlist-btn" data-id="3"><i class="fas fa-heart"></i></a>
+                <a href="#" class="cart-btn" data-id="3"><i class="fas fa-shopping-cart"></i><span>خرید</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 col-xs-12">
+          <div class="shopping-card">
+            <div class="img-sec">
+              <img src="./images/sh3.png" alt="محصول 4">
+              <span class="hot-offer">پیشنهاد ویژه</span>
+            </div>
+            <div class="title">
+              <div class="stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+              </div>
+              <p>تاریخ جهان</p>
+            </div>
+            <div class="buttons">
+              <span class="price">750 هزار <br>تومان</span>
+              <div class="action-buttons">
+                <a href="#" class="wishlist-btn" data-id="4"><i class="fas fa-heart"></i></a>
+                <a href="#" class="cart-btn" data-id="4"><i class="fas fa-shopping-cart"></i><span>خرید</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <h2 class="abas">محبوب ترین ها</h2>
+      <div class="product-bar" id="productBar2">
+        <!-- محصولات اولیه -->
+        <div class="col-lg-3 col-md-4 col-sm-6 col-xs-12">
+          <div class="shopping-card">
+            <div class="img-sec">
+              <img src="./images/sh.png" alt="محصول 1">
+              <span class="hot-offer">پیشنهاد ویژه</span>
+            </div>
+            <div class="title">
+              <div class="stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+              </div>
+              <p>کتاب آشپزی بین المللی</p>
+            </div>
+            <div class="buttons">
+              <span class="price">550 هزار <br>تومان</span>
+              <div class="action-buttons">
+                <a href="#" class="wishlist-btn" data-id="5"><i class="fas fa-heart"></i></a>
+                <a href="#" class="cart-btn" data-id="5"><i class="fas fa-shopping-cart"></i><span>خرید</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- سایر محصولات مشابه... -->
+        <div class="col-lg-3 col-md-4 col-sm-6 col-xs-12">
+          <div class="shopping-card">
+            <div class="img-sec">
+              <img src="./images/sh1.png" alt="محصول 2">
+              <span class="hot-offer">پیشنهاد ویژه</span>
+            </div>
+            <div class="title">
+              <div class="stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+              </div>
+              <p>رمان پلیسی</p>
+            </div>
+            <div class="buttons">
+              <span class="price">380 هزار<br> تومان</span>
+              <div class="action-buttons">
+                <a href="#" class="wishlist-btn" data-id="6"><i class="fas fa-heart"></i></a>
+                <a href="#" class="cart-btn" data-id="6"><i class="fas fa-shopping-cart"></i><span>خرید</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 col-xs-12">
+          <div class="shopping-card">
+            <div class="img-sec">
+              <img src="./images/sh2.png" alt="محصول 3">
+              <span class="hot-offer">پیشنهاد ویژه</span>
+            </div>
+            <div class="title">
+              <div class="stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+              </div>
+              <p>کتاب روانشناسی موفقیت</p>
+            </div>
+            <div class="buttons">
+              <span class="price">620 هزار <br>تومان</span>
+              <div class="action-buttons">
+                <a href="#" class="wishlist-btn" data-id="7"><i class="fas fa-heart"></i></a>
+                <a href="#" class="cart-btn" data-id="7"><i class="fas fa-shopping-cart"></i><span>خرید</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 col-xs-12">
+          <div class="shopping-card">
+            <div class="img-sec">
+              <img src="./images/sh3.png" alt="محصول 4">
+              <span class="hot-offer">پیشنهاد ویژه</span>
+            </div>
+            <div class="title">
+              <div class="stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+              </div>
+              <p>کتاب کودک</p>
+            </div>
+            <div class="buttons">
+              <span class="price">250 هزار<br> تومان</span>
+              <div class="action-buttons">
+                <a href="#" class="wishlist-btn" data-id="8"><i class="fas fa-heart"></i></a>
+                <a href="#" class="cart-btn" data-id="8"><i class="fas fa-shopping-cart"></i><span>خرید</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- صفحه علاقه‌مندی‌ها -->
+    <div id="favorites-page" class="favorites-page">
+      <button class="back-btn" id="back-btn-favorites">بازگشت به صفحه اصلی</button>
+      <h2 class="abas">محصولات مورد علاقه شما</h2>
+      
+      <div id="favorites-container" class="favorites-container">
+        <!-- محصولات علاقه‌مندی توسط جاوااسکریپت اضافه خواهند شد -->
+      </div>
+      
+      <div id="empty-favorites" class="empty-favorites">
+        <h3>هنوز محصولی به علاقه‌مندی‌های خود اضافه نکرده‌اید!</h3>
+        <p>برای مشاهده و افزودن محصولات به علاقه‌مندی‌ها، به صفحه اصلی مراجعه کنید.</p>
+      </div>
+    </div>
+    
+    <!-- صفحه سبد خرید -->
+    <div id="cart-page" class="cart-page">
+      <button class="back-btn" id="back-btn-cart">بازگشت به صفحه اصلی</button>
+      <h2 class="abas">سبد خرید شما</h2>
+      
+      <div id="cart-container" class="cart-container">
+        <!-- آیتم‌های سبد خرید توسط جاوااسکریپت اضافه خواهند شد -->
+      </div>
+      
+      <div id="empty-cart" class="empty-cart">
+        <h3>سبد خرید شما خالی است!</h3>
+        <p>برای مشاهده و افزودن محصولات به سبد خرید، به صفحه اصلی مراجعه کنید.</p>
+      </div>
+      
+      <div id="cart-summary" class="cart-summary">
+        <div class="summary-row">
+          <span>جمع کل:</span>
+          <span id="subtotal">0 تومان</span>
+        </div>
+        <div class="summary-row">
+          <span>تخفیف:</span>
+          <span id="discount">0 تومان</span>
+        </div>
+        <div class="summary-row summary-total">
+          <span>مبلغ قابل پرداخت:</span>
+          <span id="total">0 تومان</span>
+        </div>
+        <button class="checkout-btn" id="checkout-btn">تکمیل فرآیند خرید</button>
+      </div>
+    </div>
+    <div class="desktop-only">
+    <section class="supper-offer-section">
+      <div class="hidden-on-mobile">
+      <div class="row">
+        <div class="col-lg-9">
+          <div class="supper-offer-box">
+            <span class="supper-offer-box-title">پیشنهاد شگفت انگیز</span>
+            <div class="body">
+              <div class="row">
+                <div class="col-lg-4">
+                  <div class="image-container">
+                    <img src="./images/1l5o98nh.jpeg" alt="تخفیف ویژه" title="تخفیف">
+                  </div>
+                </div>
+                <div class="col-lg-8">
+                  <div class="spesification">
+                    <div class="price-row">
+                      <div class="price">100 هزار تومان</div>
+                      <div class="off">60%تخفیف</div>
+                    </div>
+                    <div class="title">تخفیف تابستانه کتاب</div>
+                    <div class="counter-down">
+                      <span id="seconds">55</span>:
+                      <span id="minutes">15</span>;
+                      <span id="hours">19</span>
+                    </div>
+                    <div class="remaining-time">زمان باقی مانده تا پایان سفارش</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3">
+          <div class="banner">
+            <img src="./images/sh18.png" alt="تخفیف ویژه " title="تخفیف ویژه">
+          </div>
+        </div>
+      </div>
+    </div>
+    </section>
+  </div>  
+  <div class="banner-container">
+    <!-- دایره‌های شناور برای افکت -->
+    <div class="floating-circles">
+      <div class="circle" style="width: 100px; height: 100px; top: 20%; left: 10%; animation-delay: 0s;"></div>
+      <div class="circle" style="width: 150px; height: 150px; top: 60%; left: 30%; animation-delay: 2s;"></div>
+      <div class="circle" style="width: 80px; height: 80px; top: 40%; left: 70%; animation-delay: 4s;"></div>
+      <div class="circle" style="width: 120px; height: 120px; top: 80%; left: 50%; animation-delay: 6s;"></div>
+    </div>
+    
+    <!-- تصویر بنر -->
+    <img src="./images/1.png" alt="بهترین کتاب ها" class="banner-image">
+    
+    <!-- محتوای روی بنر -->
+    <div class="banner-overlay">
+      <h1 class="banner-title">به لوح برتر خوش آمدید</h1>
+      <p class="banner-subtitle">بهترین کتاب ها در یک جا</p>
+      <button class="banner-button">همین حالا شروع کنید به مطالعه</button>
+    </div>
+  </div>
+  </main>
+
+<footer>
+  <div class="row">
+    <div class="col-lg-8">
+      <div class="right">
+        درباره ما 
+        <div class="des">
+          لوح برتر ارائه‌دهنده بهترین کتاب‌ها در حوزه‌های مختلف از جمله رمان، آموزشی، روانشناسی و کودکان است. ما با ارائه کتاب‌های باکیفیت و قیمت مناسب، تجربه خریدی لذت‌بخش را برای شما فراهم می‌کنیم.
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="left">
+        مارا در شبکه های اجنماعی دنبال کنید
+        <div class="socials">
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+          <a href="#"><i class="fab fa-telegram-plane"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="bottom">
+    کلیه حقوق محفوظ می باشد 2025©
+  </div>
+</footer>
+<script src="./js/epub.min.js"></script>
+<script src="./js/jquery.js"></script>
+<script src="./js/jquery.min.js"></script>
+<script src="./js/jszip.min.js"></script>
+<script src="./js/main.js"></script>
+<script src="./js/mega-menu.js"></script>
+<script src="./js/owl.carousel.min.js"></script>
+<script src="./js/serch.box.js"></script>
+<script src="./js/Shopping Cart.js"></script>
+<script>
+  // مدیریت سیستم سبد خرید و علاقه‌مندی‌ها
+document.addEventListener('DOMContentLoaded', function() {
+    // کلاس برای مدیریت سبد خرید
+    class CartManager {
+        constructor() {
+            this.cart = JSON.parse(localStorage.getItem('cart')) || [];
+            this.init();
+        }
+        
+        init() {
+            this.addEventListeners();
+            this.updateCartCount();
+        }
+        
+        // اضافه کردن event listener به دکمه‌های سبد خرید
+        addEventListeners() {
+            // event delegation برای دکمه‌های سبد خرید
+            document.body.addEventListener('click', (e) => {
+                // اگر روی دکمه خرید کلیک شده
+                if (e.target.closest('.cart-btn')) {
+                    const btn = e.target.closest('.cart-btn');
+                    const productId = btn.dataset.id;
+                    
+                    if (productId) {
+                        e.preventDefault();
+                        this.addToCart(productId);
+                    }
+                }
+                
+                // اگر روی لینک سبد خرید کلیک شده
+                if (e.target.closest('#cart-link')) {
+                    e.preventDefault();
+                    this.showCartPage();
+                }
+                
+                // اگر روی دکمه بازگشت کلیک شده
+                if (e.target.closest('#back-btn-cart')) {
+                    e.preventDefault();
+                    this.hideCartPage();
+                }
+                
+                // اگر روی دکمه حذف از سبد خرید کلیک شده
+                if (e.target.closest('.remove-from-cart')) {
+                    const btn = e.target.closest('.remove-from-cart');
+                    const productId = btn.dataset.id;
+                    
+                    if (productId) {
+                        e.preventDefault();
+                        this.removeFromCart(productId);
+                    }
+                }
+                
+                // اگر روی دکمه تغییر تعداد کلیک شده
+                if (e.target.closest('.quantity-btn')) {
+                    const btn = e.target.closest('.quantity-btn');
+                    const productId = btn.dataset.id;
+                    const action = btn.dataset.action;
+                    
+                    if (productId && action) {
+                        e.preventDefault();
+                        this.updateQuantity(productId, action);
+                    }
+                }
+                
+                // اگر روی دکمه پرداخت کلیک شده
+                if (e.target.closest('#checkout-btn')) {
+                    e.preventDefault();
+                    this.checkout();
+                }
+            });
+        }
+        
+        // اضافه کردن محصول به سبد خرید
+        addToCart(productId) {
+            // پیدا کردن اطلاعات محصول
+            const productCard = document.querySelector(`.cart-btn[data-id="${productId}"]`).closest('.shopping-card');
+            const productInfo = {
+                id: productId,
+                name: productCard.querySelector('.title p').textContent,
+                price: parseInt(productCard.querySelector('.price').textContent.replace(/[^0-9]/g, '')),
+                image: productCard.querySelector('.img-sec img').src,
+                quantity: 1
+            };
+            
+            const index = this.cart.findIndex(item => item.id === productId);
+            
+            if (index === -1) {
+                // اضافه کردن به سبد خرید
+                this.cart.push(productInfo);
+                this.showNotification(`"${productInfo.name}" به سبد خرید اضافه شد`);
+            } else {
+                // افزایش تعداد محصول موجود در سبد خرید
+                this.cart[index].quantity += 1;
+                this.showNotification(`تعداد "${productInfo.name}" در سبد خرید افزایش یافت`);
+            }
+            
+            // ذخیره در localStorage
+            localStorage.setItem('cart', JSON.stringify(this.cart));
+            
+            // به‌روزرسانی تعداد
+            this.updateCartCount();
+            
+            // اگر در صفحه سبد خرید هستیم، لیست را به روز کنیم
+            if (document.getElementById('cart-page').style.display === 'block') {
+                this.renderCart();
+            }
+        }
+        
+        // حذف از سبد خرید
+        removeFromCart(productId) {
+            const index = this.cart.findIndex(item => item.id === productId);
+            
+            if (index !== -1) {
+                const productName = this.cart[index].name;
+                this.cart.splice(index, 1);
+                localStorage.setItem('cart', JSON.stringify(this.cart));
+                
+                this.updateCartCount();
+                this.renderCart();
+                this.showNotification(`"${productName}" از سبد خرید حذف شد`);
+            }
+        }
+        
+        // تغییر تعداد محصول در سبد خرید
+        updateQuantity(productId, action) {
+            const index = this.cart.findIndex(item => item.id === productId);
+            
+            if (index !== -1) {
+                if (action === 'increase') {
+                    this.cart[index].quantity += 1;
+                } else if (action === 'decrease' && this.cart[index].quantity > 1) {
+                    this.cart[index].quantity -= 1;
+                }
+                
+                localStorage.setItem('cart', JSON.stringify(this.cart));
+                this.renderCart();
+            }
+        }
+        
+        // نمایش صفحه سبد خرید
+        showCartPage() {
+            // پنهان کردن صفحه اصلی
+            document.getElementById('products-page').style.display = 'none';
+            
+            // پنهان کردن صفحه علاقه‌مندی‌ها
+            document.getElementById('favorites-page').style.display = 'none';
+            
+            // نمایش صفحه سبد خرید
+            document.getElementById('cart-page').style.display = 'block';
+            
+            // رندر کردن محصولات در صفحه سبد خرید
+            this.renderCart();
+        }
+        
+        // پنهان کردن صفحه سبد خرید
+        hideCartPage() {
+            // پنهان کردن صفحه سبد خرید
+            document.getElementById('cart-page').style.display = 'none';
+            
+            // نمایش صفحه اصلی
+            document.getElementById('products-page').style.display = 'block';
+        }
+        
+        // رندر محصولات در صفحه سبد خرید
+        renderCart() {
+            const cartContainer = document.getElementById('cart-container');
+            const emptyCart = document.getElementById('empty-cart');
+            const cartSummary = document.getElementById('cart-summary');
+            
+            if (this.cart.length === 0) {
+                emptyCart.style.display = 'block';
+                cartContainer.innerHTML = '';
+                cartSummary.style.display = 'none';
+                return;
+            }
+            
+            emptyCart.style.display = 'none';
+            cartSummary.style.display = 'block';
+            
+            // ایجاد HTML برای محصولات سبد خرید
+            let cartHTML = '';
+            let subtotal = 0;
+            
+            this.cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+                
+                cartHTML += `
+                    <div class="cart-item">
+                        <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+                        <div class="cart-item-details">
+                            <div class="cart-item-title">${item.name}</div>
+                            <div class="cart-item-price">${item.price.toLocaleString()} تومان</div>
+                            <div class="cart-item-quantity">
+                            </div>
+                        </div>
+                        <button class="cart-item-remove remove-from-cart" data-id="${item.id}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+            });
+            
+            cartContainer.innerHTML = cartHTML;
+            
+            // محاسبه جمع کل و تخفیف
+            const discount = subtotal > 500000 ? Math.floor(subtotal * 0.1) : 0; // 10% تخفیف برای خریدهای بالای 500,000 تومان
+            const total = subtotal - discount;
+            
+            // به‌روزرسانی خلاصه سبد خرید
+            document.getElementById('subtotal').textContent = subtotal.toLocaleString() + ' تومان';
+            document.getElementById('discount').textContent = discount.toLocaleString() + ' تومان';
+            document.getElementById('total').textContent = total.toLocaleString() + ' تومان';
+        }
+        
+        // به‌روزرسانی تعداد محصولات در سبد خرید
+        updateCartCount() {
+            const countElement = document.getElementById('cart-count');
+            const totalItems = this.cart.reduce((total, item) => total + item.quantity, 0);
+            
+            if (countElement) {
+                countElement.textContent = totalItems;
+            }
+        }
+        
+        // پرداخت و تکمیل سفارش
+        checkout() {
+            if (this.cart.length === 0) {
+                this.showNotification('سبد خرید شما خالی است!');
+                return;
+            }
+            
+            this.showNotification('سفارش شما با موفقیت ثبت شد! به زودی با شما تماس خواهیم گرفت.');
+            
+            // خالی کردن سبد خرید پس از پرداخت
+            this.cart = [];
+            localStorage.setItem('cart', JSON.stringify(this.cart));
+            this.updateCartCount();
+            this.renderCart();
+        }
+        
+        // نمایش اعلان
+        showNotification(message) {
+            // ایجاد عنصر اعلان
+            const notification = document.createElement('div');
+            notification.className = 'cart-notification';
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            // نمایش اعلان
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 100);
+            
+            // حذف اعلان پس از 3 ثانیه
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+    }
+    
+    // کلاس برای مدیریت علاقه‌مندی‌ها
+    class FavoritesManager {
+        constructor() {
+            this.favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+            this.init();
+        }
+        
+        init() {
+            this.addEventListeners();
+            this.updateFavoritesCount();
+            this.markExistingFavorites();
+        }
+        
+        // اضافه کردن event listener به دکمه‌های قلب
+        addEventListeners() {
+            // event delegation برای دکمه‌های قلب
+            document.body.addEventListener('click', (e) => {
+                // اگر روی دکمه قلب کلیک شده
+                if (e.target.closest('.wishlist-btn')) {
+                    const btn = e.target.closest('.wishlist-btn');
+                    const productId = btn.dataset.id;
+                    
+                    if (productId) {
+                        e.preventDefault();
+                        this.toggleFavorite(productId, btn);
+                    }
+                }
+                
+                // اگر روی لینک علاقه‌مندی‌ها کلیک شده
+                if (e.target.closest('#favorites-link')) {
+                    e.preventDefault();
+                    this.showFavoritesPage();
+                }
+                
+                // اگر روی دکمه بازگشت کلیک شده
+                if (e.target.closest('#back-btn-favorites')) {
+                    e.preventDefault();
+                    this.hideFavoritesPage();
+                }
+                
+                // اگر روی دکمه حذف از علاقه‌مندی‌ها کلیک شده
+                if (e.target.closest('.remove-favorite')) {
+                    const btn = e.target.closest('.remove-favorite');
+                    const productId = btn.dataset.id;
+                    
+                    if (productId) {
+                        e.preventDefault();
+                        this.removeFromFavorites(productId);
+                    }
+                }
+            });
+        }
+        
+        // علامت گذاری محصولاتی که قبلا به علاقه‌مندی‌ها اضافه شده‌اند
+        markExistingFavorites() {
+            this.favorites.forEach(fav => {
+                const heartBtn = document.querySelector(`.wishlist-btn[data-id="${fav.id}"]`);
+                if (heartBtn) {
+                    heartBtn.classList.add('active');
+                }
+            });
+        }
+        
+        // اضافه یا حذف از علاقه‌مندی‌ها
+        toggleFavorite(productId, btn) {
+            // پیدا کردن اطلاعات محصول
+            const productCard = btn.closest('.shopping-card');
+            const productInfo = {
+                id: productId,
+                name: productCard.querySelector('.title p').textContent,
+                price: productCard.querySelector('.price').textContent,
+                image: productCard.querySelector('.img-sec img').src,
+                description: productCard.querySelector('.title p').textContent
+            };
+            
+            const index = this.favorites.findIndex(fav => fav.id === productId);
+            
+            if (index === -1) {
+                // اضافه کردن به علاقه‌مندی‌ها
+                this.favorites.push(productInfo);
+                btn.classList.add('active');
+                this.showNotification(`"${productInfo.name}" به علاقه‌مندی‌ها اضافه شد`);
+            } else {
+                // حذف از علاقه‌مندی‌ها
+                this.favorites.splice(index, 1);
+                btn.classList.remove('active');
+                this.showNotification(`"${productInfo.name}" از علاقه‌مندی‌ها حذف شد`);
+            }
+            
+            // ذخیره در localStorage
+            localStorage.setItem('favorites', JSON.stringify(this.favorites));
+            
+            // به‌روزرسانی تعداد
+            this.updateFavoritesCount();
+            
+            // اگر در صفحه علاقه‌مندی‌ها هستیم، لیست را به روز کنیم
+            if (document.getElementById('favorites-page').style.display === 'block') {
+                this.renderFavorites();
+            }
+        }
+        
+        // حذف از علاقه‌مندی‌ها
+        removeFromFavorites(productId) {
+            const index = this.favorites.findIndex(fav => fav.id === productId);
+            
+            if (index !== -1) {
+                const productName = this.favorites[index].name;
+                this.favorites.splice(index, 1);
+                localStorage.setItem('favorites', JSON.stringify(this.favorites));
+                
+                // به‌روزرسانی دکمه‌های قلب در صفحه اصلی
+                const heartBtn = document.querySelector(`.wishlist-btn[data-id="${productId}"]`);
+                if (heartBtn) {
+                    heartBtn.classList.remove('active');
+                }
+                
+                this.updateFavoritesCount();
+                this.renderFavorites();
+                this.showNotification(`"${productName}" از علاقه‌مندی‌ها حذف شد`);
+            }
+        }
+        
+        // نمایش صفحه علاقه‌مندی‌ها
+        showFavoritesPage() {
+            // پنهان کردن صفحه اصلی
+            document.getElementById('products-page').style.display = 'none';
+            
+            // پنهان کردن صفحه سبد خرید
+            document.getElementById('cart-page').style.display = 'none';
+            
+            // نمایش صفحه علاقه‌مندی‌ها
+            document.getElementById('favorites-page').style.display = 'block';
+            
+            // رندر کردن محصولات در صفحه علاقه‌مندی‌ها
+            this.renderFavorites();
+        }
+        
+        // پنهان کردن صفحه علاقه‌مندی‌ها
+        hideFavoritesPage() {
+            // پنهان کردن صفحه علاقه‌مندی‌ها
+            document.getElementById('favorites-page').style.display = 'none';
+            
+            // نمایش صفحه اصلی
+            document.getElementById('products-page').style.display = 'block';
+        }
+        
+        // رندر محصولات در صفحه علاقه‌مندی‌ها
+        renderFavorites() {
+            const favoritesContainer = document.getElementById('favorites-container');
+            const emptyFavorites = document.getElementById('empty-favorites');
+            
+            if (this.favorites.length === 0) {
+                emptyFavorites.style.display = 'block';
+                favoritesContainer.innerHTML = '';
+                return;
+            }
+            
+            emptyFavorites.style.display = 'none';
+            
+            // ایجاد HTML для محصولات علاقه‌مندی
+            let favoritesHTML = '';
+            this.favorites.forEach(product => {
+                favoritesHTML += `
+                    <div class="favorite-item">
+                        <div class="img-sec">
+                            <img src="${product.image}" alt="${product.name}">
+                        </div>
+                        <div class="title">
+                            <p>${product.name}</p>
+                        </div>
+                        <div class="buttons">
+                            <span class="price">${product.price}</span>
+                            <button class="remove-favorite" data-id="${product.id}">
+                                حذف از علاقه‌مندی‌ها
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            favoritesContainer.innerHTML = favoritesHTML;
+        }
+        
+        // به‌روزرسانی تعداد علاقه‌مندی‌ها
+        updateFavoritesCount() {
+            const countElement = document.getElementById('favorites-count');
+            if (countElement) {
+                countElement.textContent = this.favorites.length;
+            }
+        }
+        
+        // نمایش اعلان
+        showNotification(message) {
+            // ایجاد عنصر اعلان
+            const notification = document.createElement('div');
+            notification.className = 'favorite-notification';
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            // نمایش اعلان
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 100);
+            
+            // حذف اعلان پس از 3 ثانیه
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+    }
+    
+    // مقداردهی اولیه سیستم‌ها
+    const cartManager = new CartManager();
+    const favoritesManager = new FavoritesManager();
+});
+// مدیریت وضعیت برنامه
+const appState = {
+    currentPage: 'products',
+    cart: [],
+    favorites: []
+};
+
+// المنت‌های DOM
+const productsPage = document.getElementById('products-page');
+const favoritesPage = document.getElementById('favorites-page');
+const cartPage = document.getElementById('cart-page');
+const favoritesContainer = document.getElementById('favorites-container');
+const cartContainer = document.getElementById('cart-container');
+const emptyFavorites = document.getElementById('empty-favorites');
+const emptyCart = document.getElementById('empty-cart');
+const cartSummary = document.getElementById('cart-summary');
+const subtotalElement = document.getElementById('subtotal');
+const discountElement = document.getElementById('discount');
+const totalElement = document.getElementById('total');
+
+// داده‌های محصولات (می‌توانید از سرور دریافت کنید)
+const products = [
+    { id: 1, name: "کتاب برنامه نویسی پیشرفته", price: 800000, image: "./images/sh.png" },
+    { id: 2, name: "رمان عاشقانه مدرن", price: 650000, image: "./images/sh1.png" },
+    { id: 3, name: "آموزش زبان انگلیسی", price: 450000, image: "./images/sh2.png" },
+    { id: 4, name: "تاریخ جهان", price: 750000, image: "./images/sh3.png" },
+    { id: 5, name: "کتاب آشپزی بین المللی", price: 550000, image: "./images/sh.png" },
+    { id: 6, name: "رمان پلیسی", price: 380000, image: "./images/sh1.png" },
+    { id: 7, name: "کتاب روانشناسی موفقیت", price: 620000, image: "./images/sh2.png" },
+    { id: 8, name: "کتاب کودک", price: 250000, image: "./images/sh3.png" }
+];
+
+// راه‌اندازی اولیه
+document.addEventListener('DOMContentLoaded', function() {
+    initApp();
+    setupEventListeners();
+});
+
+function initApp() {
+    loadFromLocalStorage();
+    updateUI();
+}
+
+function setupEventListeners() {
+    // دکمه‌های بازگشت
+    document.getElementById('back-btn-favorites').addEventListener('click', () => showPage('products'));
+    document.getElementById('back-btn-cart').addEventListener('click', () => showPage('products'));
+    
+    // دکمه تکمیل خرید
+    document.getElementById('checkout-btn').addEventListener('click', checkout);
+    
+    // کلیک روی دکمه‌های محصولات (با استفاده از event delegation)
+    document.addEventListener('click', function(e) {
+        // دکمه افزودن به سبد خرید
+        if (e.target.closest('.cart-btn')) {
+            e.preventDefault();
+            const productId = parseInt(e.target.closest('.cart-btn').dataset.id);
+            addToCart(productId);
+        }
+        
+        //  افزودن به علاقه‌مندی‌ها
+        if (e.target.closest('.wishlist-btn')) {
+            e.preventDefault();
+            const productId = parseInt(e.target.closest('.wishlist-btn').dataset.id);
+            toggleFavorite(productId);
+        }
+    });
+}
+
+// مدیریت صفحات
+function showPage(pageName) {
+    appState.currentPage = pageName;
+    
+    productsPage.style.display = pageName === 'products' ? 'block' : 'none';
+    favoritesPage.style.display = pageName === 'favorites' ? 'block' : 'none';
+    cartPage.style.display = pageName === 'cart' ? 'block' : 'none';
+    
+    if (pageName === 'favorites') {
+        renderFavorites();
+    } else if (pageName === 'cart') {
+        renderCart();
+    }
+}
+
+// مدیریت سبد خرید
+function addToCart(productId) {
+    const product = products.find(p => p.id === productId);
+    if (!product) return;
+    
+    const existingItem = appState.cart.find(item => item.id === productId);
+    
+    if (existingItem) {
+        existingItem.quantity += 1;
+    } else {
+        appState.cart.push({
+            ...product,
+            quantity: 1
+        });
+    }
+    
+    updateUI();
+    saveToLocalStorage();
+    showNotification('محصول به سبد خرید اضافه شد!');
+}
+
+function removeFromCart(productId) {
+    appState.cart = appState.cart.filter(item => item.id !== productId);
+    updateUI();
+    saveToLocalStorage();
+}
+
+function updateCartQuantity(productId, newQuantity) {
+    const item = appState.cart.find(item => item.id === productId);
+    if (item && newQuantity > 0) {
+        item.quantity = newQuantity;
+        updateUI();
+        saveToLocalStorage();
+    }
+}
+
+// مدیریت علاقه‌مندی‌ها
+function toggleFavorite(productId) {
+    const index = appState.favorites.indexOf(productId);
+    
+    if (index === -1) {
+        appState.favorites.push(productId);
+        showNotification('به علاقه‌مندی‌ها اضافه شد!');
+    } else {
+        appState.favorites.splice(index, 1);
+        showNotification('از علاقه‌مندی‌ها حذف شد!');
+    }
+    
+    updateUI();
+    saveToLocalStorage();
+}
+
+// رندر کردن UI
+function renderFavorites() {
+    if (appState.favorites.length === 0) {
+        emptyFavorites.style.display = 'block';
+        favoritesContainer.style.display = 'none';
+        return;
+    }
+    
+    emptyFavorites.style.display = 'none';
+    favoritesContainer.style.display = 'grid';
+    favoritesContainer.innerHTML = '';
+    
+    appState.favorites.forEach(favId => {
+        const product = products.find(p => p.id === favId);
+        if (product) {
+            const productElement = createProductElement(product, true);
+            favoritesContainer.appendChild(productElement);
+        }
+    });
+}
+
+function renderCart() {
+    if (appState.cart.length === 0) {
+        emptyCart.style.display = 'block';
+        cartContainer.style.display = 'none';
+        cartSummary.style.display = 'none';
+        return;
+    }
+    
+    emptyCart.style.display = 'none';
+    cartContainer.style.display = 'block';
+    cartSummary.style.display = 'block';
+    cartContainer.innerHTML = '';
+    
+    let subtotal = 0;
+    
+    appState.cart.forEach(item => {
+        const itemTotal = item.price * item.quantity;
+        subtotal += itemTotal;
+        
+        const cartItemElement = document.createElement('div');
+        cartItemElement.className = 'cart-item';
+        cartItemElement.innerHTML = `
+            <div class="cart-item-image">
+                <img src="${item.image}" alt="${item.name}">
+            </div>
+            <div class="cart-item-details">
+                <h4>${item.name}</h4>
+                <div class="cart-item-price">${formatPrice(item.price)} تومان</div>
+            </div>
+            <div class="cart-item-quantity">
+                <button onclick="updateCartQuantity(${item.id}, ${item.quantity - 1})">-</button>
+                <span>${item.quantity}</span>
+                <button onclick="updateCartQuantity(${item.id}, ${item.quantity + 1})">+</button>
+            </div>
+            <div class="cart-item-total">${formatPrice(itemTotal)} تومان</div>
+            <button class="remove-from-cart" onclick="removeFromCart(${item.id})">
+                <i class="fas fa-trash"></i>
+            </button>
+        `;
+        
+        cartContainer.appendChild(cartItemElement);
+    });
+    
+    // محاسبه جمع کل
+    const discount = 0; // می‌توانید منطق تخفیف اضافه کنید
+    const total = subtotal - discount;
+    
+    subtotalElement.textContent = formatPrice(subtotal) + ' تومان';
+    discountElement.textContent = formatPrice(discount) + ' تومان';
+    totalElement.textContent = formatPrice(total) + ' تومان';
+}
+
+function updateUI() {
+    // به‌روزرسانی آیکون‌های علاقه‌مندی
+    document.querySelectorAll('.wishlist-btn').forEach(btn => {
+        const productId = parseInt(btn.dataset.id);
+        btn.classList.toggle('active', appState.favorites.includes(productId));
+    });
+    
+    // به‌روزرسانی شماره سبد خرید
+    const cartCount = appState.cart.reduce((total, item) => total + item.quantity, 0);
+    document.querySelectorAll('.cart-count').forEach(el => {
+        el.textContent = cartCount;
+    });
+}
+
+// utility functions
+function formatPrice(price) {
+    return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+
+function createProductElement(product, isInFavorites = false) {
+    const div = document.createElement('div');
+    div.className = 'col-lg-3 col-md-4 col-sm-6 col-xs-12';
+    div.innerHTML = `
+        <div class="shopping-card">
+            <div class="img-sec">
+                <img src="${product.image}" alt="${product.name}">
+                <span class="hot-offer">پیشنهاد ویژه</span>
+            </div>
+            <div class="title">
+                <div class="stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p>${product.name}</p>
+            </div>
+            <div class="buttons">
+                <span class="price">${formatPrice(product.price)} <br>تومان</span>
+                <div class="action-buttons">
+                    <a href="#" class="wishlist-btn ${isInFavorites ? 'active' : ''}" data-id="${product.id}">
+                        <i class="fas fa-heart"></i>
+                    </a>
+                    <a href="#" class="cart-btn" data-id="${product.id}">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>خرید</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    `;
+    return div;
+}
+
+function showNotification(message) {
+    // ایجاد یک نوتیفیکیشن ساده
+    const notification = document.createElement('div');
+    notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: #4CAF50;
+        color: white;
+        padding: 15px;
+        border-radius: 5px;
+        z-index: 1000;
+    `;
+    notification.textContent = message;
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.remove();
+    }, 3000);
+}
+
+function checkout() {
+    if (appState.cart.length === 0) {
+        alert('سبد خرید شما خالی است!');
+        return;
+    }
+    
+    alert('خرید با موفقیت انجام شد!');
+    appState.cart = [];
+    updateUI();
+    saveToLocalStorage();
+    showPage('products');
+}
+
+// localStorage functions
+function saveToLocalStorage() {
+    localStorage.setItem('cart', JSON.stringify(appState.cart));
+    localStorage.setItem('favorites', JSON.stringify(appState.favorites));
+}
+
+function loadFromLocalStorage() {
+    const savedCart = localStorage.getItem('cart');
+    const savedFavorites = localStorage.getItem('favorites');
+    
+    if (savedCart) {
+        appState.cart = JSON.parse(savedCart);
+    }
+    
+    if (savedFavorites) {
+        appState.favorites = JSON.parse(savedFavorites);
+    }
+}
+
+// توابع global برای استفاده در onclick
+window.updateCartQuantity = updateCartQuantity;
+window.removeFromCart = removeFromCart;
+</script>
+</body>
+</html>

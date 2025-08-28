@@ -1,0 +1,124 @@
+.search-box {
+    position: relative; /* تغییر از absolute به relative */
+    display: flex;
+    align-items: center;
+    background: #2f3640;
+    height: 40px;
+    border-radius: 40px;
+    padding: 0 15px;
+    margin: 0 10px; /* فاصله از عناصر مجاور */
+    transition: all 0.4s ease;
+}
+
+.search-txt {
+    border: none;
+    background: none;
+    outline: none;
+    color: white;
+    font-size: 16px;
+    line-height: 40px;
+    width: 200px; /* عرض اولیه */
+    padding: 0 10px;
+    transition: 0.4s;
+}
+
+.search-box a {
+    color: #e84118;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    transition: 0.4s;
+}
+
+/* حالت hover */
+.search-box:hover {
+    background: #3a4750;
+}
+
+.search-box:hover a {
+    background: white;
+    color: #e84118;
+}
+
+/* نسخه ریسپانسیو برای موبایل */
+@media (max-width: 768px) {
+    .search-box {
+        width: auto;
+    }
+    .search-txt {
+        width: 120px;
+    }
+}
+.search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: #2f3640;
+    height: 40px;
+    border-radius: 40px;
+    padding: 10px;
+    transition: all 0.4s ease;
+    overflow: hidden; /* برای پنهان کردن متن هنگام کوچک شدن */
+}
+
+.search-btn {
+    color: #e84118;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.4s;
+    flex-shrink: 0; /* جلوگیری از کوچک شدن آیکون */
+}
+
+.search-txt {
+    border: none;
+    background: none;
+    outline: none;
+    color: white;
+    font-size: 16px;
+    line-height: 40px;
+    width: 0; /* شروع با عرض صفر */
+    padding: 0;
+    transition: 0.4s;
+    opacity: 0; /* شروع با شفافیت صفر */
+}
+
+.search-box:hover {
+    background: #3a4750;
+}
+
+.search-box:hover .search-txt {
+    width: 200px;
+    padding: 0 10px;
+    opacity: 1; /* نمایش کامل هنگام هاور */
+}
+
+.search-box:hover .search-btn {
+    background: white;
+    color: #e84118;
+    transform: rotate(360deg); /* انیمیشن چرخش */
+}
+
+/* انیمیشن برای دایره‌های شناور */
+.floating-circles .circle {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    animation: float 8s infinite ease-in-out;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-20px) rotate(180deg);
+    }
+}

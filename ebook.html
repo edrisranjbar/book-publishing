@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>کتابخوان الکترونیکی</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/font-face.css" rel="stylesheet">
+  <style>
+    /* استایل‌های پایه */
+    :root {
+      --primary-color: #4a6fa5;
+      --secondary-color: #166088;
+      --text-color: #333;
+      --bg-color: #f9f4f0;
+      --header-height: 60px;
+      --footer-height: 80px;
+      --font-size: 16px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Vazir, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      height: 100vh;
+      overflow: hidden;
+      font-size: var(--font-size);
+      transition: all 0.3s ease;
+    }
+
+    /* ساختار اصلی */
+    .ebook-container {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    /* هدر */
+    .reader-header {
+      height: var(--header-height);
+      background-color: white;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 15px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .header-title {
+      font-size: 1.2rem;
+      font-weight: bold;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 50%;
+    }
+
+    /* محتوای اصلی */
+    .reader-content {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #viewer {
+      width: 100%;
+      height: 100%;
+      background: white;
+      padding: 15px;
+    }
+
+    /* فوتر */
+    .reader-footer {
+      height: var(--footer-height);
+      background-color: white;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 15px;
+    }
+
+    .progress-container {
+      width: 100%;
+      margin-bottom: 10px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      border-radius: 3px;
+      background: #e0e0e0;
+      -webkit-appearance: none;
+    }
+
+    .progress-bar::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--primary-color);
+      cursor: pointer;
+    }
+
+    .page-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .page-nav {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .page-indicator {
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    /* دکمه‌ها */
+    .btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-color);
+      font-size: 1rem;
+      padding: 8px;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .btn:hover {
+      background: rgba(0, 0, 0, 0.05);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn.active {
+      background: rgba(0, 0, 0, 0.1);
+    }
+
+    /* تنظیمات */
+    .settings-menu {
+      position: absolute;
+      top: var(--header-height);
+      right: 15px;
+      background: white;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+      border-radius: 8px;
+      padding: 15px;
+      width: 220px;
+      z-index: 100;
+      display: none;
+    }
+
+    .settings-menu.show {
+      display: block;
+    }
+
+    .settings-section {
+      margin-bottom: 15px;
+    }
+
+    .settings-section h4 {
+      margin-bottom: 10px;
+      color: #555;
+    }
+
+    .theme-options, .font-size-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .theme-btn, .font-size-btn {
+      padding: 8px 12px;
+      border-radius: 5px;
+      border: 1px solid #ddd;
+      background: white;
+      cursor: pointer;
+      text-align: center;
+      flex: 1;
+      min-width: 60px;
+      transition: all 0.2s;
+    }
+
+    .theme-btn:hover, .font-size-btn:hover {
+      background: #f5f5f5;
+    }
+
+    .theme-btn.active, .font-size-btn.active {
+      background: var(--primary-color);
+      color: white;
+      border-color: var(--primary-color);
+    }
+
+    /* حالت‌های تم */
+    body.theme-white {
+      --bg-color: #fff;
+      --text-color: #333;
+    }
+    body.theme-cream {
+      --bg-color: #f9f4e8;
+      --text-color: #333;
+    }
+    body.theme-sepia {
+      --bg-color: #f4ecd8;
+      --text-color: #5b4636;
+    }
+    body.theme-dark {
+      --bg-color: #2a2a2a;
+      --text-color: #e0e0e0;
+    }
+    body.theme-black {
+      --bg-color: #000;
+      --text-color: #fff;
+    }
+
+    /* صفحه بارگذاری */
+    .loading-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      color: white;
+      font-size: 1.2rem;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 5px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 1s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* نوتیفیکیشن */
+    .notification {
+      position: fixed;
+      bottom: 100px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.7);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 5px;
+      z-index: 1000;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .notification.show {
+      opacity: 1;
+    }
+    .font-family-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.font-family-btn {
+  padding: 8px 12px;
+  border-radius: 5px;
+  border: 1px solid #ddd;
+  background: white;
+  cursor: pointer;
+  text-align: center;
+  flex: 1;
+  min-width: 60px;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.font-family-btn:hover {
+  background: #f5f5f5;
+}
+
+.font-family-btn.active {
+  background: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+}
+  </style>
+</head>
+<body class="theme-cream">
+  <!-- صفحه بارگذاری -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner"></div>
+    <p>در حال بارگذاری کتاب...</p>
+  </div>
+
+  <!-- نوتیفیکیشن -->
+  <div class="notification" id="notification"></div>
+
+  <!-- ساختار اصلی کتابخوان -->
+  <div class="ebook-container">
+    <header class="reader-header">
+      <div style="position: relative;">
+        <button class="btn" id="settingsBtn">
+          <i class="fas fa-cog"></i>
+        </button>
+        <div class="settings-menu" id="settingsMenu">
+          <div class="settings-section">
+            <div class="settings-section">
+              <h4>نوع فونت</h4>
+              <div class="font-family-options">
+                <button class="font-family-btn" data-font="Vazir">وزیر</button>
+                <button class="font-family-btn" data-font="Tahoma">تهوما</button>
+                <button class="font-family-btn" data-font="Arial">آریال</button>
+              </div>
+            </div>
+            <h4>تنظیمات نمایش</h4>
+            <div class="theme-options">
+              <button class="theme-btn" data-theme="white">سفید</button>
+              <button class="theme-btn" data-theme="cream">کرم</button>
+              <button class="theme-btn" data-theme="sepia">سپیا</button>
+              <button class="theme-btn" data-theme="dark">تیره</button>
+              <button class="theme-btn" data-theme="black">سیاه</button>
+            </div>
+          </div>
+          <div class="settings-section">
+            <h4>اندازه فونت</h4>
+            <div class="font-size-options">
+              <button class="font-size-btn" data-size="14">کوچک</button>
+              <button class="font-size-btn" data-size="16">متوسط</button>
+              <button class="font-size-btn" data-size="18">بزرگ</button>
+              <button class="font-size-btn" data-size="20">خیلی بزرگ</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <h1 class="header-title" id="bookTitle">کتابخوان الکترونیکی</h1>
+      <div class="page-nav">
+        <button class="btn" id="prevBtn">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+        <button class="btn" id="nextBtn">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="reader-content">
+      <div id="viewer"></div>
+    </main>
+
+    <footer class="reader-footer">
+      <div class="progress-container">
+        <input type="range" class="progress-bar" id="progressBar" min="0" max="100" value="0">
+      </div>
+      <div class="page-controls">
+        <span class="page-indicator" id="pageIndicator">صفحه 0 از 0</span>
+        <div class="page-nav">
+          <button class="btn" id="prevBtnFooter">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+          <button class="btn" id="nextBtnFooter">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <!-- کتابخانه‌های مورد نیاز -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/epubjs@0.3.88/dist/epub.min.js"></script>
+  <script>
+    class EBookReader {
+  constructor() {
+    // بارگذاری تنظیمات ذخیره شده یا استفاده از مقادیر پیش‌فرض
+    const savedSettings = JSON.parse(localStorage.getItem('ebook-settings')) || {};
+    this.bookPath = 'A Storm of Swords.epub'; // مسیر فایل EPUB
+    this.currentPage = 0;
+    this.totalPages = 0;
+    this.theme = savedSettings.theme || 'cream';
+    this.fontSize = savedSettings.fontSize || 16;
+    this.fontFamily = savedSettings.fontFamily || 'Vazir';
+    this.bookmarks = [];
+    
+    // عناصر DOM
+    this.elements = {
+      viewer: document.getElementById('viewer'),
+      bookTitle: document.getElementById('bookTitle'),
+      progressBar: document.getElementById('progressBar'),
+      pageIndicator: document.getElementById('pageIndicator'),
+      prevBtn: document.getElementById('prevBtn'),
+      nextBtn: document.getElementById('nextBtn'),
+      prevBtnFooter: document.getElementById('prevBtnFooter'),
+      nextBtnFooter: document.getElementById('nextBtnFooter'),
+      settingsBtn: document.getElementById('settingsBtn'),
+      settingsMenu: document.getElementById('settingsMenu'),
+      loadingOverlay: document.getElementById('loadingOverlay'),
+      notification: document.getElementById('notification')
+    };
+    
+    // راه‌اندازی اولیه
+    this.init();
+  }
+  
+  async init() {
+    this.setupEvents();
+    await this.loadBook();
+    this.hideLoading();
+    this.applyStylesToContent(); // اعمال استایل‌های اولیه
+  }
+  
+  setupEvents() {
+    // رویدادهای ناوبری
+    this.elements.prevBtn.addEventListener('click', () => this.prevPage());
+    this.elements.nextBtn.addEventListener('click', () => this.nextPage());
+    this.elements.prevBtnFooter.addEventListener('click', () => this.prevPage());
+    this.elements.nextBtnFooter.addEventListener('click', () => this.nextPage());
+    
+    // رویداد پیشرفت
+    this.elements.progressBar.addEventListener('input', (e) => {
+      const percent = e.target.value;
+      const newPage = Math.floor((percent / 100) * (this.totalPages - 1));
+      this.goToPage(newPage);
+    });
+    
+    // رویدادهای صفحه‌کلید
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        this.prevPage();
+      } else if (e.key === 'ArrowLeft') {
+        this.nextPage();
+      }
+    });
+
+    // رویداد تنظیمات
+    this.elements.settingsBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      this.elements.settingsMenu.classList.toggle('show');
+    });
+
+    // بستن منوی تنظیمات
+    document.addEventListener('click', () => {
+      this.elements.settingsMenu.classList.remove('show');
+    });
+
+    // جلوگیری از بستن منو هنگام کلیک روی آن
+    this.elements.settingsMenu.addEventListener('click', (e) => {
+      e.stopPropagation();
+    });
+
+    // تغییر تم
+    document.querySelectorAll('.theme-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const theme = btn.dataset.theme;
+        this.setTheme(theme);
+        this.showNotification(`تم ${btn.textContent} اعمال شد`);
+      });
+    });
+
+    // تغییر اندازه فونت
+    document.querySelectorAll('.font-size-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const size = parseInt(btn.dataset.size);
+        this.setFontSize(size);
+        this.showNotification(`اندازه فونت به ${btn.textContent} تغییر کرد`);
+      });
+    });
+
+    // تغییر فونت
+    document.querySelectorAll('.font-family-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const font = btn.dataset.font;
+        this.setFontFamily(font);
+        this.showNotification(`فونت به ${btn.textContent} تغییر کرد`);
+      });
+    });
+  }
+  
+  async loadBook() {
+    try {
+      this.showLoading('در حال بارگذاری کتاب...');
+      
+      // ایجاد نمونه کتاب
+      this.book = ePub(this.bookPath);
+      
+      // نمایش کتاب
+      this.rendition = this.book.renderTo("viewer", {
+        width: "100%",
+        height: "100%",
+        spread: "none",
+        manager: "continuous"
+      });
+      
+      await this.rendition.display();
+      
+      // دریافت اطلاعات کتاب
+      const metadata = await this.book.loaded.metadata;
+      this.elements.bookTitle.textContent = metadata.title || 'کتاب بدون عنوان';
+      
+      // تنظیم اطلاعات صفحه‌بندی
+      this.totalPages = this.book.spine.length;
+      this.currentPage = 0;
+      this.updateUI();
+      
+      // رویداد تغییر صفحه
+      this.rendition.on("relocated", (location) => {
+        this.currentPage = location?.start?.cfi ? this.book.spine.get(location.start.cfi).index : 0;
+        this.updateUI();
+      });
+      
+    } catch (error) {
+      console.error('خطا در بارگذاری کتاب:', error);
+      this.showError('خطا در بارگذاری کتاب', error.message);
+    }
+  }
+  
+  // ذخیره تنظیمات کاربر
+  saveSettings() {
+    localStorage.setItem('ebook-settings', JSON.stringify({
+      theme: this.theme,
+      fontSize: this.fontSize,
+      fontFamily: this.fontFamily
+    }));
+  }
+  
+  setTheme(theme) {
+    document.body.className = `theme-${theme}`;
+    this.theme = theme;
+    this.updateActiveThemeButton();
+    this.elements.settingsMenu.classList.remove('show');
+    this.applyStylesToContent();
+    this.saveSettings();
+  }
+  
+  setFontSize(size) {
+    this.fontSize = size;
+    document.documentElement.style.setProperty('--font-size', `${size}px`);
+    this.updateActiveFontSizeButton();
+    this.applyStylesToContent();
+    this.saveSettings();
+  }
+  
+  setFontFamily(font) {
+    this.fontFamily = font;
+    document.documentElement.style.setProperty('--font-family', font);
+    this.updateActiveFontFamilyButton();
+    this.applyStylesToContent();
+    this.saveSettings();
+  }
+  
+  applyStylesToContent() {
+    if (!this.rendition) return;
+    
+    // دریافت رنگ‌ها و فونت از CSS متغیرها
+    const bgColor = getComputedStyle(document.body).getPropertyValue('--bg-color').trim();
+    const textColor = getComputedStyle(document.body).getPropertyValue('--text-color').trim();
+    const fontSize = this.fontSize;
+    const fontFamily = this.fontFamily;
+    
+    // ایجاد استایل‌های سفارشی
+    const styles = `
+      @font-face {
+        font-family: 'Vazir';
+        src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/Vazir.woff2') format('woff2');
+      }
+      
+      body {
+        background-color: ${bgColor} !important;
+        color: ${textColor} !important;
+        font-size: ${fontSize}px !important;
+        font-family: ${fontFamily}, sans-serif !important;
+        line-height: 1.6 !important;
+        padding: 20px !important;
+        text-align: justify !important;
+        direction: rtl !important;
+      }
+      
+      * {
+        color: inherit !important;
+      }
+      
+      img {
+        max-width: 100% !important;
+        height: auto !important;
+      }
+      
+      p, div, span {
+        line-height: 1.8 !important;
+        text-align: justify !important;
+      }
+    `;
+    
+    // اعمال استایل‌ها
+    this.rendition.themes.register("custom-theme", styles);
+    this.rendition.themes.select("custom-theme");
+    
+    // اعمال مستقیم استایل‌ها به هر view
+    this.rendition.views().forEach(view => {
+      const doc = view.document;
+      if (doc) {
+        // حذف استایل‌های قبلی
+        const oldStyle = doc.getElementById('custom-epub-style');
+        if (oldStyle) oldStyle.remove();
+        
+        // اضافه کردن استایل جدید
+        const styleElement = doc.createElement("style");
+        styleElement.id = 'custom-epub-style';
+        styleElement.textContent = styles;
+        doc.head.appendChild(styleElement);
+      }
+    });
+  }
+  
+  // متدهای کمکی برای UI
+  updateActiveThemeButton() {
+    document.querySelectorAll('.theme-btn').forEach(btn => {
+      btn.classList.remove('active');
+      if (btn.dataset.theme === this.theme) {
+        btn.classList.add('active');
+      }
+    });
+  }
+  
+  updateActiveFontSizeButton() {
+    document.querySelectorAll('.font-size-btn').forEach(btn => {
+      btn.classList.remove('active');
+      if (parseInt(btn.dataset.size) === this.fontSize) {
+        btn.classList.add('active');
+      }
+    });
+  }
+  
+  updateActiveFontFamilyButton() {
+    document.querySelectorAll('.font-family-btn').forEach(btn => {
+      btn.classList.remove('active');
+      if (btn.dataset.font === this.fontFamily) {
+        btn.classList.add('active');
+      }
+    });
+  }
+  
+  // متدهای ناوبری
+  nextPage() {
+    if (this.currentPage < this.totalPages - 1) {
+      this.rendition.next();
+    } else {
+      this.showNotification('شما به آخر کتاب رسیده‌اید');
+    }
+  }
+  
+  prevPage() {
+    if (this.currentPage > 0) {
+      this.rendition.prev();
+    } else {
+      this.showNotification('شما به ابتدای کتاب رسیده‌اید');
+    }
+  }
+  
+  goToPage(pageNum) {
+    if (pageNum >= 0 && pageNum < this.totalPages) {
+      this.rendition.display(this.book.spine.get(pageNum));
+    }
+  }
+  
+  // متدهای به‌روزرسانی UI
+  updateUI() {
+    this.updateProgress();
+    this.updatePageIndicator();
+    this.updateButtonStates();
+  }
+  
+  updateProgress() {
+    const percent = (this.currentPage / (this.totalPages - 1)) * 100;
+    this.elements.progressBar.value = percent;
+  }
+  
+  updatePageIndicator() {
+    this.elements.pageIndicator.textContent = `صفحه ${this.currentPage + 1} از ${this.totalPages}`;
+  }
+
+  updateButtonStates() {
+    const prevDisabled = this.currentPage <= 0;
+    const nextDisabled = this.currentPage >= this.totalPages - 1;
+    
+    this.elements.prevBtn.disabled = prevDisabled;
+    this.elements.nextBtn.disabled = nextDisabled;
+    this.elements.prevBtnFooter.disabled = prevDisabled;
+    this.elements.nextBtnFooter.disabled = nextDisabled;
+  }
+  
+  // متدهای مربوط به وضعیت بارگذاری
+  showLoading(message) {
+    this.elements.loadingOverlay.innerHTML = `
+      <div class="spinner"></div>
+      <p>${message}</p>
+    `;
+    this.elements.loadingOverlay.style.display = 'flex';
+  }
+  
+  hideLoading() {
+    this.elements.loadingOverlay.style.display = 'none';
+  }
+  
+  showError(title, message) {
+    this.elements.loadingOverlay.innerHTML = `
+      <p>${title}</p>
+      <p>${message}</p>
+      <button onclick="window.location.reload()" style="
+        padding: 8px 15px; 
+        margin-top: 15px; 
+        background: var(--primary-color); 
+        color: white; 
+        border: none; 
+        border-radius: 5px; 
+        cursor: pointer;
+      ">
+        تلاش مجدد
+      </button>
+    `;
+  }
+  
+  showNotification(message, duration = 2000) {
+    this.elements.notification.textContent = message;
+    this.elements.notification.classList.add('show');
+    
+    setTimeout(() => {
+      this.elements.notification.classList.remove('show');
+    }, duration);
+  }
+}
+
+// راه‌اندازی کتابخوان هنگامی که DOM کاملا بارگیری شد
+document.addEventListener('DOMContentLoaded', () => {
+  try {
+    const reader = new EBookReader();
+    window.reader = reader; // برای دسترسی از کنسول
+  } catch (error) {
+    console.error('خطا در راه‌اندازی کتابخوان:', error);
+    document.getElementById('loadingOverlay').innerHTML = `
+      <p>خطا در راه‌اندازی کتابخوان</p>
+      <p>${error.message}</p>
+    `;
+  }
+});
+  </script>
+</body>
+</html>

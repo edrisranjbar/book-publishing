@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محصولات مورد علاقه</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #f1c40f;
+            --primary-light: #f39c12;
+            --secondary: #FF6B6B;
+            --dark: #2D3748;
+            --light: #F7FAFC;
+            --gray: #A0AEC0;
+            --background: #FFFFFF;
+            --card-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --hover-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(120deg, var(--primary), var(--primary-light));
+            color: #2c3e50;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        
+        .favorites-container {
+            width: 100%;
+        }
+        
+        .favorites-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding: 0 10px;
+        }
+        
+        .favorites-count {
+            font-size: 1.2rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .favorites-count i {
+            color: var(--secondary);
+        }
+        
+        .actions button {
+            background: var(--primary);
+            color: #2c3e50;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 5px 15px rgba(241, 196, 15, 0.3);
+            font-weight: 600;
+        }
+        
+        .actions button:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(241, 196, 15, 0.4);
+        }
+        
+        .favorites-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background: var(--background);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            border: 1px solid #eaeaea;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--hover-shadow);
+        }
+        
+        .product-image-container {
+            position: relative;
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+        
+        /* دکمه حذف به صورت دایره قرمز با ضربدر سفید */
+        .delete-btn {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: bold;
+            transition: all 0.3s;
+            z-index: 10;
+            box-shadow: 0 3px 10px rgba(255, 107, 107, 0.4);
+        }
+        
+        .delete-btn:hover {
+            background: #ff5252;
+            transform: scale(1.1);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary);
+            color: #2c3e50;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        .product-info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        
+        .product-name {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+            color: var(--dark);
+            font-weight: 600;
+            line-height: 1.4;
+        }
+        
+        .product-price {
+            font-size: 1.3rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .product-price .original-price {
+            font-size: 1rem;
+            color: var(--gray);
+            text-decoration: line-through;
+            font-weight: 400;
+        }
+        
+        .product-desc {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        .product-rating {
+            color: #FFC107;
+        }
+        
+        .view-btn {
+            background: var(--primary);
+            color: #2c3e50;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 15px;
+            width: 100%;
+            font-weight: 600;
+        }
+        
+        .view-btn:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 70px 30px;
+            background: var(--background);
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            margin-top: 30px;
+            width: 100%;
+        }
+        
+        .empty-state i {
+            font-size: 5rem;
+            color: var(--gray);
+            margin-bottom: 25px;
+            opacity: 0.5;
+        }
+        
+        .empty-state h2 {
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+        
+        .empty-state p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            margin-bottom: 30px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+        }
+        
+        .continue-shopping {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(to left, var(--primary), var(--primary-light));
+            color: #2c3e50;
+            padding: 15px 35px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(241, 196, 15, 0.3);
+        }
+        
+        .continue-shopping:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(241, 196, 15, 0.4);
+            gap: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .favorites-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .favorites-header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+            
+            .actions {
+                width: 100%;
+            }
+            
+            .actions button {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .favorites-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            header {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+        
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--dark);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 1000;
+        }
+        
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .toast i {
+            font-size: 1.3rem;
+        }
+        
+        .toast.success {
+            background: #27ae60;
+        }
+        
+        .toast.error {
+            background: var(--secondary);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>کتاب هایی که پسند کرده اید</h1>
+            <p class="subtitle">لیست تمام کتاب هایی که نشان کرده اید</p>
+        </header>
+        <div class="favorites-container">
+            <div class="favorites-header">
+                <div class="favorites-count">
+                    <i class="fas fa-heart"></i>
+                    <span>4 کتاب هایی که در لیست علاقه مندی ها هستند </span>
+                </div>
+                <div class="actions">
+                    <button>
+                        <i class="fas fa-shopping-bag"></i>
+                        مشاهده همه محصولات
+                    </button>
+                </div>
+            </div>
+            
+            <div class="favorites-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="./images/sh.png" alt="کفش ورزشی" class="product-image">
+                        <button class="delete-btn">×</button>
+                        <div class="product-badge">ویژه</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">کتاب 1</h3>
+                        <div class="product-price">
+                            ۳,۲۹۰,۰۰۰ تومان
+                            <span class="original-price">۳,۷۹۰,۰۰۰ تومان</span>
+                        </div>
+                        <p class="product-desc">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Vitae voluptates hic obcaecati exercitationem quae rerum non, reprehenderit eos error praesentium nam! Totam, ratione sint! Dolorem non assumenda dolore incidunt in.</p>
+                        <div class="product-meta">
+                            <span class="product-rating">
+                                <i class="fas fa-star"></i>
+                                ۴.۸
+                            </span>
+                            <span>انتشارات:</span>
+                        </div>
+                        <button class="view-btn">
+                            <i class="fas fa-eye"></i>
+                            مشاهده محصول
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="./images/sh2.png" alt="ساعت مچی" class="product-image">
+                        <button class="delete-btn">×</button>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">کتاب 2</h3>
+                        <div class="product-price">
+                            ۴,۸۹۰,۰۰۰ تومان
+                        </div>
+                        <p class="product-desc">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Minus perspiciatis architecto beatae iusto porro natus repellat, saepe, nihil, excepturi labore iste. Quo ea expedita illum! Magni vitae ea debitis velit!</p>
+                        <div class="product-meta">
+                            <span class="product-rating">
+                                <i class="fas fa-star"></i>
+                                ۴.۹
+                            </span>
+                            <span>انتشارات</span>
+                        </div>
+                        <button class="view-btn">
+                            <i class="fas fa-eye"></i>
+                            مشاهده محصول
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="./images/sh3.png" alt="هدفون" class="product-image">
+                        <button class="delete-btn">×</button>
+                        <div class="product-badge">جدید</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">کتاب 3</h3>
+                        <div class="product-price">
+                            ۲,۱۵۰,۰۰۰ تومان
+                        </div>
+                        <p class="product-desc">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quibusdam corrupti sequi sed, ipsa at, est impedit sint temporibus numquam facilis quae provident et minus. Velit sequi maxime illum voluptas quisquam!</p>
+                        <div class="product-meta">
+                            <span class="product-rating">
+                                <i class="fas fa-star"></i>
+                                ۴.۷
+                            </span>
+                            <span>انتشارات</span>
+                        </div>
+                        <button class="view-btn">
+                            <i class="fas fa-eye"></i>
+                            مشاهده محصول
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-image-container">
+                        <img src="./images/sh 30.png" alt="ساعت هوشمند" class="product-image">
+                        <button class="delete-btn">×</button>
+                        <div class="product-badge">تخفیف ویژه</div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">کتاب 4</h3>
+                        <div class="product-price">
+                            ۳,۵۵۰,۰۰۰ تومان
+                            <span class="original-price">۴,۲۰۰,۰۰۰ تومان</span>
+                        </div>
+                        <p class="product-desc">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Sit facilis assumenda sunt excepturi vitae eos tempora rem id aperiam iure necessitatibus iusto cupiditate, qui alias harum ea. At, earum impedit!</p>
+                        <div class="product-meta">
+                            <span class="product-rating">
+                                <i class="fas fa-star"></i>
+                                ۴.۶
+                            </span>
+                            <span>انتشارات</span>
+                        </div>
+                        <button class="view-btn">
+                            <i class="fas fa-eye"></i>
+                            مشاهده محصول
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast">
+        <i class="fas fa-check-circle"></i>
+        <span>محصول با موفقیت حذف شد</span>
+    </div>
+
+    <script>
+        // شبیه سازی حذف محصول
+        document.querySelectorAll('.delete-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const productCard = this.closest('.product-card');
+                productCard.style.opacity = '0';
+                productCard.style.transform = 'translateY(30px)';
+                
+                // نمایش اعلان
+                const toast = document.querySelector('.toast');
+                toast.classList.add('show');
+                toast.classList.add('success');
+                
+                setTimeout(() => {
+                    productCard.remove();
+                    // به روز رسانی تعداد محصولات
+                    updateFavoritesCount();
+                }, 500);
+                
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
+            });
+        });
+        
+        // به روز رسانی تعداد محصولات
+        function updateFavoritesCount() {
+            const count = document.querySelectorAll('.product-card').length;
+            const countElement = document.querySelector('.favorites-count span');
+            countElement.textContent = count + ' محصول در لیست علاقه‌مندی‌ها';
+            
+            // اگر محصولی وجود نداشت، حالت خالی نمایش داده شود
+            if (count === 0) {
+                document.querySelector('.favorites-grid').innerHTML = `
+                    <div class="empty-state">
+                        <i class="far fa-heart"></i>
+                        <h2>لیست علاقه‌مندی‌های شما خالی است</h2>
+                        <p>می‌توانید با کلیک روی دکمه قلب در صفحات محصولات، موارد دلخواه خود را به این لیست اضافه کنید.</p>
+                        <a href="#" class="continue-shopping">
+                            <i class="fas fa-shopping-bag"></i>
+                            ادامه خرید
+                        </a>
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

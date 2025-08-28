@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سبد خرید | فروشگاه اینترنتی</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f5f5f5;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Header Styles */
+.main-header {
+    background-color: #fff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.main-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo a {
+    font-size: 24px;
+    font-weight: bold;
+    color: #2c3e50;
+    text-decoration: none;
+}
+
+.main-nav ul {
+    display: flex;
+    list-style: none;
+}
+
+.main-nav ul li {
+    margin-right: 20px;
+}
+
+.main-nav ul li a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.main-nav ul li a:hover {
+    color: #e74c3c;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+}
+
+.cart-icon, .user-icon {
+    color: #333;
+    font-size: 20px;
+    margin-right: 15px;
+    position: relative;
+    text-decoration: none;
+}
+
+.cart-count {
+    position: absolute;
+    top: -8px;
+    left: -8px;
+    background-color: #e74c3c;
+    color: white;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+}
+
+/* Main Content Styles */
+.cart-page {
+    padding: 30px 0;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.page-title {
+    font-size: 28px;
+    margin-bottom: 30px;
+    color: #2c3e50;
+}
+
+.cart-container {
+    display: flex;
+    gap: 30px;
+}
+
+.cart-items {
+    flex: 2;
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.cart-item {
+    display: flex;
+    padding: 20px 0;
+    border-bottom: 1px solid #eee;
+    gap: 20px;
+}
+
+.cart-item:last-child {
+    border-bottom: none;
+}
+
+.item-image {
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+}
+
+.item-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.item-details {
+    flex: 1;
+}
+
+.item-title {
+    font-size: 18px;
+    margin-bottom: 5px;
+    color: #2c3e50;
+}
+
+.item-description {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.item-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-remove, .btn-wishlist {
+    background: none;
+    border: none;
+    color: #777;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: color 0.3s;
+}
+
+.btn-remove:hover {
+    color: #e74c3c;
+}
+
+.btn-wishlist:hover {
+    color: #e74c3c;
+}
+
+.item-price {
+    width: 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.current-price {
+    font-weight: bold;
+    font-size: 16px;
+    color: #2c3e50;
+}
+
+.original-price {
+    text-decoration: line-through;
+    color: #999;
+    font-size: 14px;
+}
+
+.discount-badge {
+    background-color: #e74c3c;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.item-quantity {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.quantity-btn {
+    width: 30px;
+    height: 30px;
+    border: 1px solid #ddd;
+    background-color: #f9f9f9;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s;
+}
+
+.quantity-btn:hover {
+    background-color: #eee;
+}
+
+.quantity-input {
+    width: 50px;
+    height: 30px;
+    text-align: center;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+/* Cart Summary Styles */
+.cart-summary {
+    flex: 1;
+}
+
+.summary-card {
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    margin-bottom: 20px;
+}
+
+.summary-title {
+    font-size: 18px;
+    margin-bottom: 20px;
+    color: #2c3e50;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.summary-row.total {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.discount {
+    color: #27ae60;
+}
+
+.shipping {
+    color: #27ae60;
+}
+
+.total-price {
+    color: #e74c3c;
+}
+
+.btn-checkout {
+    width: 100%;
+    padding: 12px;
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-top: 20px;
+}
+
+.btn-checkout:hover {
+    background-color: #c0392b;
+}
+
+.coupon-section {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.coupon-section input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.btn-coupon {
+    padding: 0 15px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-coupon:hover {
+    background-color: #2980b9;
+}
+
+.secure-payment {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #27ae60;
+    font-size: 14px;
+    padding: 15px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* Suggested Products Styles */
+.suggested-products {
+    margin-top: 50px;
+}
+
+.section-title {
+    font-size: 22px;
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.product-card {
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.product-image {
+    position: relative;
+    height: 200px;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.quick-add {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.9);
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    color: #333;
+    transition: all 0.3s;
+}
+
+.quick-add:hover {
+    background-color: #e74c3c;
+    color: white;
+}
+
+.product-info {
+    padding: 15px;
+}
+
+.product-title {
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+
+.product-price {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.current-price {
+    font-weight: bold;
+}
+
+.original-price {
+    text-decoration: line-through;
+    color: #999;
+    font-size: 14px;
+}
+
+.discount-badge {
+    background-color: #e74c3c;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+/* Footer Styles */
+.main-footer {
+    background-color: #2c3e50;
+    color: #fff;
+    padding: 50px 0 20px;
+    margin-top: 50px;
+}
+
+.footer-columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.footer-column h4 {
+    font-size: 18px;
+    margin-bottom: 20px;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.footer-column h4::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 50px;
+    height: 2px;
+    background-color: #e74c3c;
+}
+
+.footer-column ul {
+    list-style: none;
+}
+
+.footer-column ul li {
+    margin-bottom: 10px;
+}
+
+.footer-column ul li a {
+    color: #ecf0f1;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-column ul li a:hover {
+    color: #e74c3c;
+}
+
+.footer-column ul li i {
+    margin-left: 8px;
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.social-icons a {
+    color: #fff;
+    font-size: 20px;
+    transition: color 0.3s;
+}
+
+.social-icons a:hover {
+    color: #e74c3c;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 14px;
+}
+
+/* Responsive Styles */
+@media (max-width: 992px) {
+    .cart-container {
+        flex-direction: column;
+    }
+    
+    .cart-summary {
+        order: -1;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-header .container {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .main-nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .cart-item {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .item-price, .item-quantity {
+        width: 100%;
+        align-items: flex-start;
+    }
+    
+    .footer-columns {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    .footer-columns {
+        grid-template-columns: 1fr;
+    }
+    
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+}
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <a href="#">فروشگاه اینترنتی</a>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#">خانه</a></li>
+                    <li><a href="#">محصولات</a></li>
+                    <li><a href="#">درباره ما</a></li>
+                    <li><a href="#">تماس با ما</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="#" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">3</span>
+                </a>
+                <a href="#" class="user-icon">
+                    <i class="fas fa-user"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="cart-page">
+        <div class="container">
+            <h1 class="page-title">سبد خرید شما</h1>
+            
+            <div class="cart-container">
+                <div class="cart-items">
+                    <div class="cart-item">
+                        <div class="item-image">
+                            <img src="https://via.placeholder.com/100" alt="محصول">
+                        </div>
+                        <div class="item-details">
+                            <h3 class="item-title">نام محصول نمونه</h3>
+                            <p class="item-description">توضیحات کوتاه درباره محصول اینجا قرار می گیرد.</p>
+                            <div class="item-actions">
+                                <button class="btn-remove"><i class="fas fa-trash"></i> حذف</button>
+                                <button class="btn-wishlist"><i class="fas fa-heart"></i> ذخیره برای بعد</button>
+                            </div>
+                        </div>
+                        <div class="item-price">
+                            <span class="current-price">1,290,000 تومان</span>
+                            <span class="original-price">1,590,000 تومان</span>
+                            <span class="discount-badge">19% تخفیف</span>
+                        </div>
+                        <div class="item-quantity">
+                            <button class="quantity-btn minus"><i class="fas fa-minus"></i></button>
+                            <input type="number" value="1" min="1" class="quantity-input">
+                            <button class="quantity-btn plus"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="cart-item">
+                        <div class="item-image">
+                            <img src="https://via.placeholder.com/100" alt="محصول">
+                        </div>
+                        <div class="item-details">
+                            <h3 class="item-title">نام محصول دوم</h3>
+                            <p class="item-description">توضیحات کوتاه درباره محصول اینجا قرار می گیرد.</p>
+                            <div class="item-actions">
+                                <button class="btn-remove"><i class="fas fa-trash"></i> حذف</button>
+                                <button class="btn-wishlist"><i class="fas fa-heart"></i> ذخیره برای بعد</button>
+                            </div>
+                        </div>
+                        <div class="item-price">
+                            <span class="current-price">890,000 تومان</span>
+                        </div>
+                        <div class="item-quantity">
+                            <button class="quantity-btn minus"><i class="fas fa-minus"></i></button>
+                            <input type="number" value="2" min="1" class="quantity-input">
+                            <button class="quantity-btn plus"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cart-summary">
+                    <div class="summary-card">
+                        <h3 class="summary-title">خلاصه سفارش</h3>
+                        <div class="summary-row">
+                            <span>جمع کل:</span>
+                            <span>3,070,000 تومان</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>تخفیف:</span>
+                            <span class="discount">-300,000 تومان</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>هزینه ارسال:</span>
+                            <span class="shipping">رایگان</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>مبلغ قابل پرداخت:</span>
+                            <span class="total-price">2,770,000 تومان</span>
+                        </div>
+                        <button class="btn-checkout">ادامه فرآیند خرید</button>
+                        <div class="coupon-section">
+                            <input type="text" placeholder="کد تخفیف دارید؟">
+                            <button class="btn-coupon">اعمال کد</button>
+                        </div>
+                    </div>
+
+                    <div class="secure-payment">
+                        <i class="fas fa-lock"></i>
+                        <span>پرداخت ایمن و مطمئن</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="suggested-products">
+                <h2 class="section-title">محصولات پیشنهادی</h2>
+                <div class="products-grid">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://via.placeholder.com/150" alt="محصول">
+                            <button class="quick-add"><i class="fas fa-cart-plus"></i></button>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">محصول پیشنهادی 1</h3>
+                            <div class="product-price">
+                                <span class="current-price">1,290,000 تومان</span>
+                                <span class="original-price">1,590,000 تومان</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://via.placeholder.com/150" alt="محصول">
+                            <button class="quick-add"><i class="fas fa-cart-plus"></i></button>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">محصول پیشنهادی 2</h3>
+                            <div class="product-price">
+                                <span class="current-price">890,000 تومان</span>
+                            <span class="original-price">1,100,000 تومان</span>
+                            <span class="discount-badge">19%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://via.placeholder.com/150" alt="محصول">
+                            <button class="quick-add"><i class="fas fa-cart-plus"></i></button>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">محصول پیشنهادی 3</h3>
+                            <div class="product-price">
+                                <span class="current-price">750,000 تومان</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="https://via.placeholder.com/150" alt="محصول">
+                            <button class="quick-add"><i class="fas fa-cart-plus"></i></button>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">محصول پیشنهادی 4</h3>
+                            <div class="product-price">
+                                <span class="current-price">1,450,000 تومان</span>
+                                <span class="original-price">1,800,000 تومان</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-columns">
+                <div class="footer-column">
+                    <h4>درباره فروشگاه</h4>
+                    <p>توضیحات کوتاه درباره فروشگاه و خدمات آن اینجا قرار می گیرد.</p>
+                </div>
+                <div class="footer-column">
+                    <h4>لینک های سریع</h4>
+                    <ul>
+                        <li><a href="#">خانه</a></li>
+                        <li><a href="#">محصولات</a></li>
+                        <li><a href="#">سبد خرید</a></li>
+                        <li><a href="#">حساب کاربری</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>تماس با ما</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> 021-12345678</li>
+                        <li><i class="fas fa-envelope"></i> info@example.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> تهران، خیابان نمونه</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>ما را دنبال کنید</h4>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2023 کلیه حقوق برای فروشگاه اینترنتی محفوظ است.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+    // مدیریت تعداد محصولات
+    const quantityInputs = document.querySelectorAll('.quantity-input');
+    const minusButtons = document.querySelectorAll('.quantity-btn.minus');
+    const plusButtons = document.querySelectorAll('.quantity-btn.plus');
+    
+    // تابع برای به روز رسانی قیمت کل
+    function updateTotalPrice() {
+        let total = 0;
+        const cartItems = document.querySelectorAll('.cart-item');
+        
+        cartItems.forEach(item => {
+            const priceText = item.querySelector('.current-price').textContent;
+            const price = parseInt(priceText.replace(/,/g, '').replace(' تومان', ''));
+            const quantity = parseInt(item.querySelector('.quantity-input').value);
+            total += price * quantity;
+        });
+        
+        // به روز رسانی قیمت در خلاصه سبد خرید
+        document.querySelector('.summary-row:nth-child(1) span:nth-child(2)').textContent = total.toLocaleString('fa-IR') + ' تومان';
+        
+        // محاسبه تخفیف (فرضی)
+        const discount = total > 2000000 ? 300000 : 0;
+        document.querySelector('.summary-row:nth-child(2) .discount').textContent = '-' + discount.toLocaleString('fa-IR') + ' تومان';
+        
+        // محاسبه مبلغ نهایی
+        const finalPrice = total - discount;
+        document.querySelector('.summary-row.total .total-price').textContent = finalPrice.toLocaleString('fa-IR') + ' تومان';
+        
+        // به روز رسانی تعداد محصولات در آیکون سبد خرید
+        const totalItems = Array.from(quantityInputs).reduce((sum, input) => sum + parseInt(input.value), 0);
+        document.querySelector('.cart-count').textContent = totalItems;
+    }
+    
+    // افزودن رویداد به دکمه های کم و زیاد
+    minusButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const input = this.nextElementSibling;
+            if (parseInt(input.value) > 1) {
+                input.value = parseInt(input.value) - 1;
+                updateTotalPrice();
+            }
+        });
+    });
+    
+    plusButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const input = this.previousElementSibling;
+            input.value = parseInt(input.value) + 1;
+            updateTotalPrice();
+        });
+    });
+    
+    // رویداد تغییر مقدار دستی
+    quantityInputs.forEach(input => {
+        input.addEventListener('change', function() {
+            if (parseInt(this.value) < 1) {
+                this.value = 1;
+            }
+            updateTotalPrice();
+        });
+    });
+    
+    // حذف محصول از سبد خرید
+    const removeButtons = document.querySelectorAll('.btn-remove');
+    removeButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const cartItem = this.closest('.cart-item');
+            cartItem.remove();
+            updateTotalPrice();
+            
+            // نمایش پیام
+            showToast('محصول با موفقیت حذف شد');
+        });
+    });
+    
+    // اضافه کردن به لیست علاقه مندی ها
+    const wishlistButtons = document.querySelectorAll('.btn-wishlist');
+    wishlistButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const productTitle = this.closest('.item-details').querySelector('.item-title').textContent;
+            showToast(`"${productTitle}" به لیست علاقه مندی ها اضافه شد`);
+        });
+    });
+    
+    // اعمال کد تخفیف
+    const couponButton = document.querySelector('.btn-coupon');
+    couponButton.addEventListener('click', function() {
+        const couponInput = this.previousElementSibling;
+        if (couponInput.value.trim() === '') {
+            showToast('لطفا کد تخفیف را وارد کنید', 'error');
+        } else {
+            showToast('کد تخفیف اعمال شد');
+            couponInput.value = '';
+        }
+    });
+    
+    // دکمه پرداخت
+    const checkoutButton = document.querySelector('.btn-checkout');
+    checkoutButton.addEventListener('click', function() {
+        const totalItems = parseInt(document.querySelector('.cart-count').textContent);
+        if (totalItems === 0) {
+            showToast('سبد خرید شما خالی است', 'error');
+        } else {
+            showToast('در حال انتقال به درگاه پرداخت...');
+            // اینجا می‌توانید کاربر را به صفحه پرداخت هدایت کنید
+            // window.location.href = 'checkout.html';
+        }
+    });
+    
+    // اضافه کردن سریع محصولات پیشنهادی
+    const quickAddButtons = document.querySelectorAll('.quick-add');
+    quickAddButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const productTitle = this.closest('.product-card').querySelector('.product-title').textContent;
+            showToast(`"${productTitle}" به سبد خرید اضافه شد`);
+            
+            // افزایش تعداد محصولات در آیکون سبد خرید
+            const cartCount = document.querySelector('.cart-count');
+            cartCount.textContent = parseInt(cartCount.textContent) + 1;
+        });
+    });
+    
+    // تابع نمایش پیام (Toast)
+    function showToast(message, type = 'success') {
+        // اگر toast قبلی وجود دارد، آن را حذف کنیم
+        const oldToast = document.querySelector('.toast-message');
+        if (oldToast) {
+            oldToast.remove();
+        }
+        
+        const toast = document.createElement('div');
+        toast.className = `toast-message ${type}`;
+        toast.textContent = message;
+        document.body.appendChild(toast);
+        
+        // نمایش toast
+        setTimeout(() => {
+            toast.classList.add('show');
+        }, 100);
+        
+        // مخفی کردن toast بعد از 3 ثانیه
+        setTimeout(() => {
+            toast.classList.remove('show');
+            setTimeout(() => {
+                toast.remove();
+            }, 300);
+        }, 3000);
+    }
+    
+    // استایل برای toast message (می‌توانید در CSS هم اضافه کنید)
+    const toastStyle = document.createElement('style');
+    toastStyle.textContent = `
+        .toast-message {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #333;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 4px;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .toast-message.show {
+            opacity: 1;
+        }
+        
+        .toast-message.success {
+            background-color: #27ae60;
+        }
+        
+        .toast-message.error {
+            background-color: #e74c3c;
+        }
+    `;
+    document.head.appendChild(toastStyle);
+    
+    // محاسبه اولیه قیمت‌ها
+    updateTotalPrice();
+});
+    </script>
+</body>
+</html>

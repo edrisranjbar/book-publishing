@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صفحه جستجوی پیشرفته</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        :root {
+    --primary-color: #4a6bff;
+    --secondary-color: #f8f9fa;
+    --text-color: #333;
+    --light-gray: #e9ecef;
+    --dark-gray: #6c757d;
+    --white: #fff;
+    --box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f5f5f5;
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+.search-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.search-box {
+    display: flex;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 12px 15px;
+    border: 1px solid var(--light-gray);
+    border-radius: 5px 0 0 5px;
+    font-size: 16px;
+    outline: none;
+}
+
+.search-box button {
+    background-color: var(--primary-color);
+    color: var(--white);
+    border: none;
+    padding: 0 20px;
+    border-radius: 0 5px 5px 0;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+.search-box button:hover {
+    background-color: #3a56d4;
+}
+
+.main-content {
+    display: flex;
+    gap: 20px;
+}
+
+.filters {
+    flex: 0 0 250px;
+    background-color: var(--white);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: var(--box-shadow);
+    height: fit-content;
+}
+
+.filter-section {
+    margin-bottom: 25px;
+}
+
+.filter-section h3 {
+    margin-bottom: 15px;
+    font-size: 16px;
+    color: var(--primary-color);
+    border-bottom: 1px solid var(--light-gray);
+    padding-bottom: 8px;
+}
+
+.category-list, .stock-list {
+    list-style: none;
+}
+
+.category-list li, .stock-list li {
+    margin-bottom: 10px;
+}
+
+.category-list label, .stock-list label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.category-list input, .stock-list input {
+    margin-left: 8px;
+}
+
+.price-range {
+    margin-top: 15px;
+}
+
+.price-inputs {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.price-inputs input {
+    width: 100px;
+    padding: 8px;
+    border: 1px solid var(--light-gray);
+    border-radius: 4px;
+}
+
+.price-inputs span {
+    color: var(--dark-gray);
+}
+
+#price-slider {
+    margin-top: 15px;
+    height: 6px;
+    background-color: var(--light-gray);
+    border-radius: 3px;
+    position: relative;
+}
+
+.ui-slider-handle {
+    width: 18px;
+    height: 18px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    top: -6px;
+    outline: none;
+}
+
+.ui-slider-range {
+    background-color: var(--primary-color);
+    height: 6px;
+    border-radius: 3px;
+}
+
+.apply-btn, .reset-btn {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.apply-btn {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+.apply-btn:hover {
+    background-color: #3a56d4;
+}
+
+.reset-btn {
+    background-color: var(--light-gray);
+    color: var(--text-color);
+}
+
+.reset-btn:hover {
+    background-color: #d1d7dc;
+}
+
+.products {
+    flex: 1;
+    background-color: var(--white);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: var(--box-shadow);
+}
+
+.sort-options {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.sort-options select {
+    padding: 8px 12px;
+    border: 1px solid var(--light-gray);
+    border-radius: 4px;
+    background-color: var(--white);
+    cursor: pointer;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.product-card {
+    border: 1px solid var(--light-gray);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.product-image {
+    height: 200px;
+    background-color: #f9f9f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.product-image img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.product-info {
+    padding: 15px;
+}
+
+.product-title {
+    font-size: 16px;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.product-price {
+    color: var(--primary-color);
+    font-weight: bold;
+    margin-bottom: 8px;
+    font-size: 18px;
+}
+
+.product-stock {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.in-stock {
+    color: #28a745;
+}
+
+.out-of-stock {
+    color: #dc3545;
+}
+
+.product-category {
+    font-size: 12px;
+    color: var(--dark-gray);
+    margin-bottom: 10px;
+}
+
+.add-to-cart {
+    width: 100%;
+    padding: 8px;
+    background-color: var(--primary-color);
+    color: var(--white);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.add-to-cart:hover {
+    background-color: #3a56d4;
+}
+
+.add-to-cart:disabled {
+    background-color: var(--dark-gray);
+    cursor: not-allowed;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.page-btn {
+    padding: 8px 15px;
+    background-color: var(--primary-color);
+    color: var(--white);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.page-btn:hover:not(:disabled) {
+    background-color: #3a56d4;
+}
+
+.page-btn:disabled {
+    background-color: var(--dark-gray);
+    cursor: not-allowed;
+}
+
+.page-info {
+    color: var(--dark-gray);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .main-content {
+        flex-direction: column;
+    }
+
+    .filters {
+        flex: 1;
+        width: 100%;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .search-box {
+        flex-direction: column;
+    }
+
+    .search-box input {
+        border-radius: 5px;
+        margin-bottom: 10px;
+    }
+
+    .search-box button {
+        border-radius: 5px;
+        padding: 12px;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sort-options {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="search-container">
+        <header>
+            <h1>جستجوی محصولات</h1>
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="جستجوی محصولات...">
+                <button id="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <aside class="filters">
+                <div class="filter-section">
+                    <h3>دسته‌بندی‌ها</h3>
+                    <ul class="category-list">
+                        <li><label><input type="checkbox" name="category" value="electronics"> الکترونیک</label></li>
+                        <li><label><input type="checkbox" name="category" value="clothing"> پوشاک</label></li>
+                        <li><label><input type="checkbox" name="category" value="home"> خانه و آشپزخانه</label></li>
+                        <li><label><input type="checkbox" name="category" value="books"> کتاب و لوازم تحریر</label></li>
+                        <li><label><input type="checkbox" name="category" value="sports"> ورزش و سرگرمی</label></li>
+                    </ul>
+                </div>
+
+                <div class="filter-section">
+                    <h3>محدوده قیمت (تومان)</h3>
+                    <div class="price-range">
+                        <div class="price-inputs">
+                            <input type="number" id="min-price" placeholder="حداقل">
+                            <span>تا</span>
+                            <input type="number" id="max-price" placeholder="حداکثر">
+                        </div>
+                        <div id="price-slider"></div>
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <h3>وضعیت موجودی</h3>
+                    <ul class="stock-list">
+                        <li><label><input type="radio" name="stock" value="all" checked> همه محصولات</label></li>
+                        <li><label><input type="radio" name="stock" value="in-stock"> فقط موجود</label></li>
+                        <li><label><input type="radio" name="stock" value="out-of-stock"> ناموجود</label></li>
+                    </ul>
+                </div>
+
+                <button id="apply-filters" class="apply-btn">اعمال فیلترها</button>
+                <button id="reset-filters" class="reset-btn">بازنشانی فیلترها</button>
+            </aside>
+
+            <main class="products">
+                <div class="sort-options">
+                    <span>مرتب‌سازی بر اساس:</span>
+                    <select id="sort-by">
+                        <option value="default">پیش‌فرض</option>
+                        <option value="price-asc">قیمت (کم به زیاد)</option>
+                        <option value="price-desc">قیمت (زیاد به کم)</option>
+                        <option value="name-asc">نام (الف-ی)</option>
+                        <option value="name-desc">نام (ی-الف)</option>
+                    </select>
+                </div>
+
+                <div class="product-grid" id="product-grid">
+                    <!-- محصولات به صورت داینامیک اینجا نمایش داده می‌شوند -->
+                </div>
+
+                <div class="pagination">
+                    <button class="page-btn" disabled>قبلی</button>
+                    <span class="page-info">صفحه 1 از 5</span>
+                    <button class="page-btn">بعدی</button>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script>
+        /* eslint-env jquery, browser */
+/* global $ */
+
+$(document).ready(function() {
+    'use strict';
+
+    // نمونه داده‌های محصولات
+    const products = [
+        { id: 1, name: 'لپ‌تاپ ایسوس', price: 25000000, category: 'electronics', stock: 10, image: 'https://via.placeholder.com/300' },
+        { id: 2, name: 'مانیتور سامسونگ', price: 8000000, category: 'electronics', stock: 5, image: 'https://via.placeholder.com/300' },
+        { id: 3, name: 'پیراهن مردانه', price: 350000, category: 'clothing', stock: 0, image: 'https://via.placeholder.com/300' },
+        { id: 4, name: 'کتاب برنامه‌نویسی', price: 120000, category: 'books', stock: 15, image: 'https://via.placeholder.com/300' },
+        { id: 5, name: 'مبل راحتی', price: 15000000, category: 'home', stock: 3, image: 'https://via.placeholder.com/300' },
+        { id: 6, name: 'توپ فوتبال', price: 250000, category: 'sports', stock: 8, image: 'https://via.placeholder.com/300' },
+        { id: 7, name: 'هدفون بی‌سیم', price: 3200000, category: 'electronics', stock: 12, image: 'https://via.placeholder.com/300' },
+        { id: 8, name: 'کفش ورزشی', price: 950000, category: 'sports', stock: 0, image: 'https://via.placeholder.com/300' },
+        { id: 9, name: 'قابلمه استیل', price: 650000, category: 'home', stock: 7, image: 'https://via.placeholder.com/300' },
+        { id: 10, name: 'شلوار جین', price: 420000, category: 'clothing', stock: 4, image: 'https://via.placeholder.com/300' }
+    ];
+
+    // متغیرهای حالت
+    let currentPage = 1;
+    const productsPerPage = 6;
+    let filteredProducts = [...products];
+
+    // مقداردهی اولیه اسلایدر قیمت
+    function initPriceSlider() {
+        $("#price-slider").slider({
+            range: true,
+            min: 0,
+            max: 30000000,
+            step: 100000,
+            values: [0, 30000000],
+            slide: function(event, ui) {
+                $("#min-price").val(ui.values[0]);
+                $("#max-price").val(ui.values[1]);
+            }
+        });
+
+        $("#min-price").val($("#price-slider").slider("values", 0));
+        $("#max-price").val($("#price-slider").slider("values", 1));
+
+        $("#min-price").on("change", function() {
+            const minValue = parseInt($(this).val(), 10) || 0;
+            const maxValue = $("#price-slider").slider("values", 1);
+            $("#price-slider").slider("values", 0, minValue);
+        });
+
+        $("#max-price").on("change", function() {
+            const maxValue = parseInt($(this).val(), 10) || 30000000;
+            const minValue = $("#price-slider").slider("values", 0);
+            $("#price-slider").slider("values", 1, maxValue);
+        });
+    }
+
+    // نام دسته‌بندی
+    function getCategoryName(categoryKey) {
+        const categories = {
+            electronics: 'الکترونیک',
+            clothing: 'پوشاک',
+            home: 'خانه و آشپزخانه',
+            books: 'کتاب و لوازم تحریر',
+            sports: 'ورزش و سرگرمی'
+        };
+        return categories[categoryKey] || categoryKey;
+    }
+
+    // نمایش محصولات
+    function displayProducts(productsToDisplay) {
+        const productGrid = $("#product-grid");
+        productGrid.empty();
+
+        if (productsToDisplay.length === 0) {
+            productGrid.html('<p class="no-results">محصولی یافت نشد.</p>');
+            return;
+        }
+
+        const startIndex = (currentPage - 1) * productsPerPage;
+        const paginatedProducts = productsToDisplay.slice(startIndex, startIndex + productsPerPage);
+
+        paginatedProducts.forEach(function(product) {
+            const stockStatus = product.stock > 0 ? 
+                `<span class="product-stock in-stock">موجود (${product.stock} عدد)</span>` : 
+                `<span class="product-stock out-of-stock">ناموجود</span>`;
+
+            const addToCartBtn = product.stock > 0 ? 
+                '<button class="add-to-cart">افزودن به سبد</button>' : 
+                '<button class="add-to-cart" disabled>ناموجود</button>';
+
+            productGrid.append(`
+                <div class="product-card" data-id="${product.id}">
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">${product.name}</h3>
+                        <div class="product-price">${product.price.toLocaleString('fa-IR')} تومان</div>
+                        ${stockStatus}
+                        <div class="product-category">دسته‌بندی: ${getCategoryName(product.category)}</div>
+                        ${addToCartBtn}
+                    </div>
+                </div>
+            `);
+        });
+
+        updatePagination(productsToDisplay.length);
+    }
+
+    // به‌روزرسانی صفحه‌بندی
+    function updatePagination(totalProducts) {
+        const totalPages = Math.ceil(totalProducts / productsPerPage);
+        $(".page-info").text(`صفحه ${currentPage} از ${totalPages}`);
+        $(".page-btn:first").prop("disabled", currentPage === 1);
+        $(".page-btn:last").prop("disabled", currentPage === totalPages || totalPages === 0);
+    }
+
+    // فیلتر کردن محصولات
+    function filterProducts() {
+        const selectedCategories = [];
+        $("input[name='category']:checked").each(function() {
+            selectedCategories.push($(this).val());
+        });
+
+        const minPrice = parseInt($("#min-price").val(), 10) || 0;
+        const maxPrice = parseInt($("#max-price").val(), 10) || 30000000;
+
+        const stockStatus = $("input[name='stock']:checked").val();
+        const searchTerm = $("#search-input").val().toLowerCase();
+        const sortBy = $("#sort-by").val();
+
+        // فیلتر بر اساس دسته‌بندی
+        let filtered = products;
+        if (selectedCategories.length > 0) {
+            filtered = filtered.filter(function(product) {
+                return selectedCategories.includes(product.category);
+            });
+        }
+
+        // فیلتر بر اساس قیمت
+        filtered = filtered.filter(function(product) {
+            return product.price >= minPrice && product.price <= maxPrice;
+        });
+
+        // فیلتر بر اساس موجودی
+        if (stockStatus === "in-stock") {
+            filtered = filtered.filter(function(product) {
+                return product.stock > 0;
+            });
+        } else if (stockStatus === "out-of-stock") {
+            filtered = filtered.filter(function(product) {
+                return product.stock === 0;
+            });
+        }
+
+        // فیلتر بر اساس جستجو
+        if (searchTerm) {
+            filtered = filtered.filter(function(product) {
+                return (
+                    product.name.toLowerCase().includes(searchTerm) || 
+                    getCategoryName(product.category).toLowerCase().includes(searchTerm)
+                );
+            });
+        }
+
+        // مرتب‌سازی
+        switch (sortBy) {
+            case "price-asc":
+                filtered.sort(function(a, b) {
+                    return a.price - b.price;
+                });
+                break;
+            case "price-desc":
+                filtered.sort(function(a, b) {
+                    return b.price - a.price;
+                });
+                break;
+            case "name-asc":
+                filtered.sort(function(a, b) {
+                    return a.name.localeCompare(b.name, 'fa');
+                });
+                break;
+            case "name-desc":
+                filtered.sort(function(a, b) {
+                    return b.name.localeCompare(a.name, 'fa');
+                });
+                break;
+            default:
+                break;
+        }
+
+        filteredProducts = filtered;
+        currentPage = 1;
+        displayProducts(filteredProducts);
+    }
+
+    // رویدادها
+    function initEventListeners() {
+        $("#apply-filters").on("click", filterProducts);
+        
+        $("#reset-filters").on("click", function() {
+            $("input[name='category']").prop("checked", false);
+            $("#price-slider").slider("values", [0, 30000000]);
+            $("#min-price").val(0);
+            $("#max-price").val(30000000);
+            $("input[name='stock'][value='all']").prop("checked", true);
+            $("#search-input").val("");
+            $("#sort-by").val("default");
+            filterProducts();
+        });
+
+        $("#search-input").on("keypress", function(e) {
+            if (e.which === 13) { // Enter key
+                filterProducts();
+            }
+        });
+
+        $("#search-btn").on("click", filterProducts);
+        $("#sort-by").on("change", filterProducts);
+
+        $(".page-btn:first").on("click", function() {
+            if (currentPage > 1) {
+                currentPage--;
+                displayProducts(filteredProducts);
+            }
+        });
+
+        $(".page-btn:last").on("click", function() {
+            const totalPages = Math.ceil(filteredProducts.length / productsPerPage);
+            if (currentPage < totalPages) {
+                currentPage++;
+                displayProducts(filteredProducts);
+            }
+        });
+    }
+
+    // مقداردهی اولیه
+    function init() {
+        initPriceSlider();
+        initEventListeners();
+        displayProducts(products);
+    }
+
+    // شروع برنامه
+    init();
+});
+
+    </script>
+</body>
+</html>

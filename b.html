@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>افکت کلیک روی محصول</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            padding: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+        }
+        
+        .product-box {
+            width: 280px;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .product-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .product-image {
+            height: 200px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f6f9fc 0%, #e9f2fa 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .product-image img {
+            max-width: 80%;
+            max-height: 80%;
+            object-fit: contain;
+            transition: transform 0.5s ease;
+        }
+        
+        .product-box:hover .product-image img {
+            transform: scale(1.05);
+        }
+        
+        .click-indicator {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 60px;
+            height: 60px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: all 0.3s ease;
+            pointer-events: none;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .product-box:hover .click-indicator {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+        
+        .click-indicator::before {
+            content: "";
+            width: 0;
+            height: 0;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-left: 15px solid #4a6cf7;
+            margin-left: 5px;
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #2d3748;
+        }
+        
+        .product-description {
+            font-size: 14px;
+            color: #718096;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .product-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .price {
+            font-size: 20px;
+            font-weight: 700;
+            color: #4a6cf7;
+        }
+        
+        .add-to-cart {
+            background-color: #4a6cf7;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.2s;
+        }
+        
+        .add-to-cart:hover {
+            background-color: #3a5be0;
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #2d3748;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>محصولات ما</h1>
+        
+        <div class="product-box">
+            <div class="product-image">
+                <img src="https://cdn.icon-icons.com/icons2/2248/PNG/512/headphones_icon_135008.png" alt="هدفون">
+                <div class="click-indicator"></div>
+            </div>
+            <div class="product-info">
+                <h3 class="product-title">هدفون حرفه ای</h3>
+                <p class="product-description">هدفون با کیفیت بالا و طراحی ارگونومیک برای استفاده طولانی مدت</p>
+                <div class="product-price">
+                    <span class="price">۲۹۹,۰۰۰ تومان</span>
+                    <button class="add-to-cart">افزودن به سبد</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="product-box">
+            <div class="product-image">
+                <img src="https://cdn.icon-icons.com/icons2/2248/PNG/512/monitor_icon_135127.png" alt="مانیتور">
+                <div class="click-indicator"></div>
+            </div>
+            <div class="product-info">
+                <h3 class="product-title">مانیتور گیمینگ</h3>
+                <p class="product-description">مانیتور ۲۴ اینچی با نرخ نوسازی ۱۴۴ هرتز برای تجربه گیمینگ بی‌نظیر</p>
+                <div class="product-price">
+                    <span class="price">۱,۸۹۹,۰۰۰ تومان</span>
+                    <button class="add-to-cart">افزودن به سبد</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="product-box">
+            <div class="product-image">
+                <img src="https://cdn.icon-icons.com/icons2/2248/PNG/512/computer_mouse_icon_135013.png" alt="ماوس">
+                <div class="click-indicator"></div>
+            </div>
+            <div class="product-info">
+                <h3 class="product-title">ماوس بی‌سیم</h3>
+                <p class="product-description">ماوس ارگونومیک با دقت بالا و قابلیت اتصال بی‌سیم</p>
+                <div class="product-price">
+                    <span class="price">۱۹۹,۰۰۰ تومان</span>
+                    <button class="add-to-cart">افزودن به سبد</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
